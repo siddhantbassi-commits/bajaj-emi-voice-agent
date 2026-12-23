@@ -91,7 +91,7 @@ const shape = bars.map((_, i) => .35 + .65 * Math.abs(Math.sin(i * 1.7) * Math.c
 const draw = v => bars.forEach((b, i) => b.style.height = Math.max(8, Math.min(100, 8 + v * 260 * shape[i] * (.7 + Math.random() * .6))) + '%');
 draw(0);
 const problems = { microphone_denied: 'The microphone is blocked. Allow it in the address bar, then press the button again.', at_capacity: 'Asha is on other calls right now. Please try again in a minute.',
-  connect_failed: 'The call could not connect. Check your internet and try again.', autoplay_blocked: 'Your browser blocked the sound. Press the button again.' };
+  connect_failed: 'The call could not connect. Some office and campus networks block calls: try mobile data, then press the button again.', autoplay_blocked: 'Your browser blocked the sound. Press the button again.' };
 let call, live = false;
 function idle(text) { live = false; go.textContent = 'Take the call'; go.className = ''; go.disabled = false; mute.hidden = true; draw(0); if (text) status.textContent = text; }
 function lines() { talk.hidden = false; talk.replaceChildren(...call.getTranscript().map(l => { const li = document.createElement('li'); if (l.role === 'user') li.className = 'you'; li.textContent = l.text; return li; })); talk.scrollTop = talk.scrollHeight; }
@@ -99,6 +99,10 @@ go.onclick = async () => {
   if (live) return call.stop();
   go.disabled = true; status.textContent = 'Connecting…'; talk.replaceChildren(); talk.hidden = true; let failed = false;
   try {
+    status.textContent = 'Please allow the microphone…';
+    try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()); }   // ask first, so a slow answer never wastes a call
+    catch (e) { failed = true; console.warn(e.name); return idle(e.name === 'NotFoundError' ? 'No microphone was found on this device.' : problems.microphone_denied); }
+    status.textContent = 'Connecting…';
     call = new BolnaWebCall({ publicKey: 'pk_1cd867d1b0d86ca610b792c489d09d3e', agentId: 'a16881b6-9f31-4ed5-b475-557d6f6b5325', transcript: 'final' });
     call.on('call-start', () => { live = true; go.disabled = false; go.textContent = 'End call'; go.className = 'end'; mute.hidden = false; mute.textContent = 'Mute'; status.textContent = 'On the call. Speak naturally, you can interrupt her.'; });
     call.on('volume-level', draw);

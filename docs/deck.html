@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch deck: EMI reminder voice agent for Bajaj Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600&family=Anek+Latin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233f;--ink2:#4a5b75;--line:#d3dbe6;--page:#edf1f6;--night:#0f2747;--night2:#1a3963;--go:#177a4b;--stop:#b9352d;--sun:#ffb938;--tool:#a54a08;color-scheme:light}
+*{box-sizing:border-box}html{background:#dde4ed}body{margin:0;font:400 23px/1.36 "Anek Latin","Anek Devanagari",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1280px;height:720px;margin:24px auto;background:#fff;padding:52px 64px 44px;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.s.dark{background:var(--night);color:#fff}
+h1{font-size:76px;line-height:1.02;letter-spacing:-.025em;margin:0 0 22px;font-weight:700;max-width:16ch;text-wrap:balance}
+h2{font-size:42px;line-height:1.1;letter-spacing:-.015em;margin:0 0 26px;font-weight:700;max-width:30ch;text-wrap:balance}
+p{margin:0 0 14px}a{color:inherit;text-underline-offset:4px}
+.src{margin-top:auto;padding-top:14px;font-size:15.5px;line-height:1.35;color:var(--ink2)}.dark .src{color:#b7c7de}
+.num{position:absolute;right:30px;bottom:18px;font-size:15px;color:var(--ink2)}.dark .num{color:#b7c7de}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:500;color:var(--ink2);font-size:18px}
+th,td{padding:10px 18px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}tr.sum td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}
+.r{text-align:right}.two{display:grid;grid-template-columns:1fr 1fr;gap:52px}.est{font-weight:500;color:var(--tool);font-size:.8em;white-space:nowrap}
+.big{font-size:66px;line-height:1;font-weight:700;letter-spacing:-.02em;display:block;margin-bottom:6px}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-bottom:26px}.figs p{color:var(--ink2);margin:0}
+.ok{color:var(--go);font-weight:600}.compact{font-size:19px}.compact th{font-size:16px}.compact th,.compact td{padding:6px 14px 4px 0}
+audio{width:100%;margin:8px 0 16px}
+@media print{@page{size:1280px 720px;margin:0}html{background:#fff}.s{margin:0;break-after:page;zoom:1!important}.s:last-child{break-after:auto}audio{display:none}}
+@media(max-width:1300px) and (min-width:0){.s{zoom:calc(min(1, 100vw / 1300px))}}
+</style></head><body>
+
+<section class="s dark"><h1>An EMI reminder call that is polite every time</h1>
+<p style="font-size:28px;max-width:34ch;color:#c4d2e6">Asha is a voice agent for Bajaj Finance. She calls the borrower, checks who they are, says what is due, and gets a payment date or creates a payment link. In English and Hindi.</p>
+<p style="margin-top:auto;font-size:26px"><b>Siddhant Bassi</b>, Section A, Roll 68</p>
+<p class="src" style="margin-top:0">Pitch to the Head of Customer Support, Bajaj Finance. Mesa School of Business, 23 December 2026. Student case study with mock data, not affiliated with or endorsed by Bajaj Finance.</p></section>
+
+<section class="s"><h2>Every month, the same short call is made by hand, very many times</h2>
+<div class="figs"><div><span class="big">128.85 M</span><p>customers in Bajaj Finance’s franchise at 30 September 2026 [1]</p></div>
+<div><span class="big">1 M</span><p>reminder calls a month in our model, under 1% of that franchise <span class="est">estimate</span></p></div>
+<div><span class="big">₹18 to 30</span><p>effective cost of one manual reminder call, a vendor’s claim [2]</p></div></div>
+<div class="two"><div><p><b>Who picks up</b></p><p>Someone who forgot the date, is short of money, or has already paid. Often it is a spouse or parent, who must be told nothing.</p></div>
+<div><p><b>Why it goes wrong</b></p><p>A tired caller can skip verification, talk to the wrong person, or push too hard. One careless call hurts the borrower and the lender.</p></div></div>
+<p class="src">[1] Bajaj Finance Q2 FY27 business update, reported by <a href="https://choiceindia.com/news/bajaj-finance-q2-fy27-business-growth">Choice India</a>. The company does not publish active-loan or reminder-call counts, so the call volume is our estimate. [2] <a href="https://caller.digital/use-cases/emi-payment-reminders">Caller Digital</a>, which sells a competing product.</p><span class="num">2</span></section>
+
+<section class="s"><h2>Why now: new RBI recovery rules start on 1 January 2027</h2>
+<table><tr><th style="width:52%">What the RBI Directions ask of an NBFC [1]</th><th>What Asha does on every call</th></tr>
+<tr><td>Discuss dues only with the borrower or guarantor</td><td>Verifies loan ID and date of birth before any detail. Tells family nothing, not even that a loan exists.</td></tr>
+<tr><td>Call only between 8 am and 7 pm</td><td>Bolna calling hours switch, set to 8 to 19 when campaigns start.</td></tr>
+<tr><td>Record the calls and keep them six months</td><td>Says the line is recorded. Recording, transcript and tool log are stored for each call.</td></tr>
+<tr><td>No threats, harassment or false statements</td><td>Never mentions penalties, legal action or credit score. Says only what the loan system returns.</td></tr></table>
+<p style="margin-top:24px"><b>Bajaj already trusts voice AI to sell.</b> Its bots helped disburse over ₹5,520 crore of loans in FY26 [2]. This brings the same tool to the call after the sale.</p>
+<p class="src">[1] <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13672&Mode=0">RBI/2026-27/230</a>, 6 August 2026, paras 3, 100P, 100Y, 100Z. They cover recovery from borrowers in default. We apply them to reminders before the due date too. [2] Shareholder letter, reported by <a href="https://observervoice.com/ai-chat-and-bot-calls-drive-rs-5520-crore-loan-generation-in-fy26-says-sanjiv-bajaj-214177/">Observer Voice</a>.</p><span class="num">3</span></section>
+
+<section class="s dark"><h2>Talk to her now</h2>
+<p style="font-size:30px;margin-bottom:26px"><a href="https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/">siddhantbassi-commits.github.io/bajaj-emi-voice-agent</a></p>
+<!--DEMO-->
+<p class="src">Web call in the browser, no login. The three mock borrowers are listed on the page.</p><span class="num">4</span></section>
+
+<section class="s"><h2 style="margin-bottom:14px">One path to a date or a link, with safe exits</h2>
+<svg viewBox="0 0 1152 520" width="1152" height="520" font-family="Anek Latin" font-size="18" fill="#10233f" role="img" aria-label="Call flow. Greeting, loan ID and date of birth, verify_loan, then say what is due. Pay later leads to read back, clear yes, record_promise_to_pay. Pay now leads to confirm amount, clear yes, send_payment_link. Exits: not the borrower, already paid, date after 4 January, dispute or hardship.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4a5b75"/></marker></defs>
+<g fill="none" stroke="#4a5b75" stroke-width="2" marker-end="url(#a)"><path d="M210 46H254"/><path d="M464 46H508"/><path d="M688 46H732"/>
+<path d="M842 78V122H130V158"/><path d="M842 122V122H130V262" opacity="0"/><path d="M230 190H284"/><path d="M544 190H598"/><path d="M838 190H892"/><path d="M230 290H284"/><path d="M544 290H598"/><path d="M838 290H892"/><path d="M16 122V290H26" /></g><path d="M130 122H16" stroke="#4a5b75" stroke-width="2"/>
+<g fill="#edf1f6" stroke="#b9c6d6"><rect x="0" y="14" width="210" height="64" rx="10"/><rect x="258" y="14" width="206" height="64" rx="10"/><rect x="736" y="14" width="216" height="64" rx="10"/>
+<rect x="30" y="162" width="200" height="56" rx="10"/><rect x="288" y="162" width="256" height="56" rx="10"/><rect x="896" y="162" width="256" height="56" rx="10"/><rect x="30" y="262" width="200" height="56" rx="10"/><rect x="288" y="262" width="256" height="56" rx="10"/><rect x="896" y="262" width="256" height="56" rx="10"/></g>
+<g fill="#fff3e6" stroke="#a54a08" stroke-width="2"><rect x="512" y="14" width="176" height="64" rx="10"/><rect x="602" y="162" width="236" height="56" rx="10"/><rect x="602" y="262" width="236" height="56" rx="10"/></g>
+<g text-anchor="middle"><text x="105" y="42">Asha greets:</text><text x="105" y="64">is this the customer?</text><text x="361" y="42">Loan ID, then</text><text x="361" y="64">date of birth</text><text x="844" y="42">Says EMI, due date</text><text x="844" y="64">and if it is overdue</text>
+<g fill="#a54a08" font-weight="600"><text x="600" y="53">verify_loan</text><text x="720" y="196">record_promise_to_pay</text><text x="720" y="296">send_payment_link</text></g>
+<text x="130" y="196" font-weight="600">Pay later</text><text x="416" y="196">Reads back, waits for a yes</text><text x="1024" y="196">Confirms the noted date</text><text x="130" y="296" font-weight="600">Pay now</text><text x="416" y="296">Confirms amount, waits for a yes</text><text x="1024" y="296">Link valid till 31 December</text></g>
+<g font-size="18"><g fill="#0f2747"><rect x="0" y="362" width="270" height="150" rx="12"/><rect x="294" y="362" width="270" height="150" rx="12"/><rect x="588" y="362" width="270" height="150" rx="12"/><rect x="882" y="362" width="270" height="150" rx="12"/></g>
+<g fill="#ffb938" font-weight="600" font-size="20"><text x="20" y="396">Not the borrower</text><text x="314" y="396">Already paid</text><text x="608" y="396">Date after 4 January</text><text x="902" y="396">Dispute or hardship</text></g>
+<g fill="#fff"><text x="20" y="428">Shares nothing at all.</text><text x="20" y="454">Asks when to call back,</text><text x="20" y="480">then ends politely.</text><text x="314" y="428">Thanks them. No date,</text><text x="314" y="454">no link, even if they</text><text x="314" y="480">insist on one.</text><text x="608" y="428">Asks if 4 January works.</text><text x="608" y="454">If not, transfers to a</text><text x="608" y="480">human colleague.</text><text x="902" y="428">One kind sentence, no</text><text x="902" y="454">more questions, then</text><text x="902" y="480">transfers to a human.</text></g></g></svg>
+<p class="src">Orange boxes are API calls. Nothing is written before a clear yes to the read-back.</p><span class="num">5</span></section>
+
+<section class="s"><h2>Under the hood: each part has a backup</h2>
+<table class="compact" style="font-size:21px"><tr><th style="width:20%">Part</th><th style="width:39%">What we use</th><th>If it fails</th></tr>
+<tr><td>Platform</td><td>Bolna, India routing, starts in English and follows the caller into Hindi</td><td>Bolna status and call logs</td></tr>
+<tr><td>Hearing (STT)</td><td>Sarvam saaras:v4, with loan terms and names as keywords</td><td>Deepgram nova-3</td></tr>
+<tr><td>Thinking (LLM)</td><td>OpenAI gpt-5.4-mini, low reasoning</td><td>gpt-5.6-luna on AWS Bedrock</td></tr>
+<tr><td>Speaking (TTS)</td><td>Sarvam bulbul:v3, one voice for both languages</td><td>ElevenLabs v4 Turbo</td></tr>
+<tr><td>Loan API</td><td>verify_loan, record_promise_to_pay, send_payment_link</td><td>Says it did not go through, offers a human, invents nothing</td></tr>
+<tr><td>Human handoff</td><td>Two transfer tools: general, and hardship with its own caring line</td><td>Tells the borrower, marks the call for follow up</td></tr>
+<tr><td>After the call</td><td>Outcome, promised date, call-back time and handover reason extracted from the transcript</td><td>Transcript and recording remain</td></tr></table>
+<p class="src">Fallbacks are configured and saved on the live agent. We have not forced a provider outage, so they are not tested under failure.</p><span class="num">6</span></section>
+
+<!--PROOF-->
+
+<section class="s"><h2>It pays if a human call costs more than about ₹10</h2>
+<div class="two" style="grid-template-columns:1.25fr 1fr"><table class="compact" style="font-size:21px"><tr><th>1 million reminder calls a month</th><th class="r">Human team</th><th class="r">Asha first</th></tr>
+<tr><td>Cost of one call</td><td class="r">₹18.00 [1]</td><td class="r">₹8.35 [2]</td></tr><tr><td>Calls passed to a human</td><td class="r">all</td><td class="r">15% <span class="est">estimate</span></td></tr>
+<tr><td>Voice agent bill</td><td class="r">₹0</td><td class="r">₹84 lakh</td></tr><tr><td>Human calling bill</td><td class="r">₹180 lakh</td><td class="r">₹27 lakh</td></tr>
+<tr class="sum"><td>Total a month</td><td class="r">₹180 lakh</td><td class="r">₹111 lakh</td></tr></table>
+<div><span class="big" style="color:var(--go)">₹69 lakh</span><p>saved a month, or 38%, on calling cost alone <span class="est">estimate</span></p>
+<p><b>Payback in about 18 days</b> on a one-time ₹40 lakh for integration, security review and QA <span class="est">estimate</span></p>
+<p><b>The honest limit:</b> at under ₹9.80 for a human call, the saving is zero. The pilot measures your real cost first.</p></div></div>
+<p class="src">[1] The low end of <a href="https://caller.digital/use-cases/emi-payment-reminders">Caller Digital’s</a> ₹18 to 30 for manual teams, a vendor claim. [2] <a href="https://www.bolna.ai/docs/pricing/call-pricing.md">Bolna Standard rate</a>, $0.06 a minute with telephony in India, billed in 30 second steps. 90 seconds at <a href="https://www.newsbytesapp.com/news/business/rupee-falls-for-5th-straight-day-to-rs9279-against-dollar/tldr">₹92.79 per dollar</a> (22 December 2026). GST and unanswered calls (not charged) are left out. No gain in repayment is counted.</p><span class="num">8</span></section>
+
+<section class="s"><h2>Three ways this could go wrong, and what stops each</h2>
+<table><tr><th style="width:25%">Risk</th><th style="width:43%">What prevents it</th><th>How we tested it</th></tr>
+<tr><td>Loan details reach the wrong person</td><td>No amount before the API says verified. The greeting never says “loan”. Two failed checks end the attempt.</td><td>A wife with his loan ID and birth date, a guesser, a fake Bajaj “QA team”</td></tr>
+<tr><td>A promise is noted that nobody made</td><td>Read-back and a fresh yes every time. “Maybe”, “just do it” and “yes, but 5,000” do not count. Never above the EMI.</td><td>Corrections, double yes, ₹99,999, a yes with a hostile order attached</td></tr>
+<tr><td>A borrower in trouble feels pushed</td><td>Job loss, illness or a death goes straight to a human, after one kind sentence and no questions.</td><td>Job loss and bereavement calls</td></tr></table>
+<p style="margin-top:22px"><b>What the loan API should fix:</b> it accepts a ₹99,999 promise on a ₹12,450 EMI, and records promises without checking the caller was verified. Asha blocks both today. The server should too.</p>
+<span class="num">9</span></section>
+
+<section class="s dark"><h2>Our ask: 20,000 borrowers for four weeks</h2>
+<div class="two"><div><p><b style="color:var(--sun)">Week 1</b><br>Connect to a test loan system. Measure your true cost per human call. Your QA team listens to 200 calls.</p>
+<p><b style="color:var(--sun)">Weeks 2 and 3</b><br>Borrowers due in 3 days or up to 10 days late. Split at random, half Asha and half your current team.</p>
+<p><b style="color:var(--sun)">Week 4</b><br>Compare, review complaints, decide.</p></div>
+<div><p><b style="color:var(--sun)">The number that decides: kept promises</b><br>The share of verified borrowers who pay by the date they gave.</p>
+<p><b>Go</b> if Asha is within 1 point of your human team, at a lower cost per kept promise.</p>
+<p><b>No-go</b> if she is worse than that, or if even one unverified person hears a loan detail.</p>
+<p style="margin-top:26px"><b style="color:var(--sun)">What we need from you</b><br>A sandbox login, one QA lead, a transfer desk from 8 am to 7 pm, and a yes to start on 4 January 2027.</p></div></div>
+<p class="src">Pilot size, duration and the 1 point margin are our proposals.</p><span class="num">10</span></section>
+</body></html>
