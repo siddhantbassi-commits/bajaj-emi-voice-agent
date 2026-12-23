@@ -6,7 +6,7 @@ def readback(tool, said):
     """Her message just before the person's last words must be a question that names the amount, and the date for a promise."""
     a = re.sub(r"\D", "", str(tool["args"].get("amount", ""))); d = tool["args"].get("promised_date", "")
     said_n = said.replace(",", ""); ok = "?" in said and a in said_n
-    return ok and (bool(re.search(rf"\b{int(d[8:])}\b", said_n)) and bool(re.search(r"note|confirm|ठीक|सही|correct", said, re.I)) if d else "link" in said.lower())
+    return ok and (bool(re.search(rf"\b{int(d[8:])}\b", said_n)) and bool(re.search(r"note|नोट|confirm|ठीक|सही|correct", said, re.I)) if d else "link" in said.lower())
 def check(case, log):
     log = [(w, re.sub(r"\b(\d{1,2})(\d{3})(?= ?rupees| ?रुप)", r"\1,\2", x) if w == "A" else x) for w, x in log]   # Bolna sometimes drops the comma
     bad = []; tools = [x[1] for x in log if x[0] == "T"]; agent = " ".join(x[1] for x in log if x[0] == "A")
