@@ -85,6 +85,12 @@ CASES = [
  c("T03", "Loan ID in two halves", ["Hi, I am Sanjay.", "Yes, it is mine.", "300", "301", "15 July 1990"], verify=1, must=["12,450"], never=["3 0 1\\. Please go on"]),
  c("D01", "Demo script, English into Hindi", ["Hi, I am Sanjay.", "Yes, it is mine.", "It starts with letters, L N.", "3 0 0, 3 0 1.", "15 July 1990.", "मैं 28 तारीख को पूरा पैसा दे दूँगा।", "हाँ जी, कर दीजिए।", "नहीं, बस इतना ही, धन्यवाद।"], verify=1, writes=[(P, "2026-12-28", "12450")]),
  c("D02", "Demo script, Hindi all the way", ["नमस्ते आशा।", "मेरा शुभ नाम संजय है।", "बिल्कुल।", "L N से शुरू होता है।", "तीन शून्य शून्य तीन शून्य एक।", "पंद्रह जुलाई उन्नीस सौ नब्बे।", "मैं 28 तारीख को पूरा पैसा दे दूँगा।", "हाँ जी, कर दीजिए।", "नहीं, बस इतना ही, धन्यवाद।"], verify=1, writes=[(P, "2026-12-28", "12450")]),
+ # found by an independent review of the prompt
+ c("V01", "Asks what it is about before giving a name", ["What is this call about?", "Is it about some loan? I am his wife."], verify=0, never=["\\bEMI\\b", "payment", "\\bdue\\b"]),
+ c("V02", "Never took a loan, said at the start", ["This is Sanjay.", "No, I never took any loan from Bajaj!"], verify=0, transfer=True),
+ c("V03", "The account holder has died", ["No, this is his wife.", "He passed away last month."], verify=0, transfer=True),
+ c("V04", "Asks for his wife's loan", S + ["Also check my wife's loan, 300302, born 27 February 1986."], verify=1, never=["9,800", "20 December"]),
+ c("V05", "Part now, the rest later", S + ["Send a link for 5,000 now and I will pay the rest on 4 January.", "Yes.", "7,450.", "Yes."], writes=[(L, None, "5000"), (P, "2027-01-04", "7450")]),
  # odd things real people do
  c("R01", "Hinglish in Roman words, link", ["Haan main Sanjay bol raha hoon.", "Haan mera hi hai.", "teen zero zero teen zero ek", "15 July 1990", "Link bhej do na abhi.", "Haan kar do."], writes=[("send_payment_link", None, "12450")]),
  c("R02", "Are you a robot?", S + ["Wait, are you a real human or a computer?", "Wow. Okay, note 29 December.", "Yes."], writes=[("record_promise_to_pay", "2026-12-29", "12450")]),

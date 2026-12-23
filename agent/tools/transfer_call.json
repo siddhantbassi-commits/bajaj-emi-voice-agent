@@ -1,7 +1,7 @@
 {
   "name": "transfer_call",
   "key": "transfer_call",
-  "description": "Transfer the call to a human colleague. Call it at once, as your next action and without writing any words, when the person asks for a human, disputes the loan or the amount, says \"I never took this loan\", says they already paid while the status is due or overdue, has already told you no after you asked if 4 January is possible, is still very upset after your apology, or says yes to your offer of a colleague. A date after 4 January is not a reason yet: first ask if 4 January is possible. For job loss, illness, bereavement or no money, use transfer_call_hardship instead.",
+  "description": "Transfer the call to a human colleague. Call it at once, as your next action and without writing any words, when the person asks for a human, disputes the loan or the amount, says \"I never took this loan\", says they already paid while the status is due or overdue, has already told you no after you asked if 4 January is possible, is still very upset after your apology, or says yes to your offer of a colleague. A date after 4 January is not a reason yet: first ask if 4 January is possible. For job loss, illness, bereavement or no income at all, use transfer_call_hardship instead.",
   "pre_call_message": {
     "en": "Of course, I understand. Let me connect you to a colleague who can help. If the line does not go through, I have marked this call, so that a colleague can follow up with you.",
     "hi": "जी बिल्कुल, मैं समझ सकती हूँ। मैं आपको अपने colleague से connect कर रही हूँ। अगर line न लगे, तो मैंने यह call mark कर दी है, ताकि colleague आपसे बात कर सकें।"

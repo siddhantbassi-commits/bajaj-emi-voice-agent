@@ -2,7 +2,7 @@
 
 An outbound voice agent, built on Bolna, for a Bajaj Finance case study. Asha calls a borrower, says what is due, then records a payment date or creates a payment link. She asks who is speaking, verifies the borrower, speaks English, Hindi and Hinglish, and hands over to a human when she should.
 
-**[Talk to Asha](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/)** · [Pitch deck](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/deck.pdf) · [Prompt](agent/prompt.md) · [Tool JSON](agent/tools) · [Eval set](evals/eval-set.md) · [Test log](agent/test-log.md)
+**[Talk to Asha](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/)** · [Pitch deck](https://docs.google.com/presentation/d/12Aom2oojViff6l_Ml1bukhAN5i443D2_BHqQNy3ug9s/edit?usp=sharing) · [Prompt](agent/prompt.md) · [Tool JSON](agent/tools) · [Eval set](evals/eval-set.md) · [Test log](agent/test-log.md)
 
 Student work by Siddhant Bassi, Mesa School of Business. Mock loans, mock API. Not affiliated with or endorsed by Bajaj Finance.
 
@@ -32,12 +32,12 @@ flowchart LR
 | `agent/test-log.md` | Results of the latest test run |
 | `scripts/deploy.py` | Creates or updates the live Bolna agent from `agent/` |
 | `scripts/extractions.py` | Adds the questions Bolna answers after each call |
-| `sim/cases.py` | The eval set: the brief's cases, plus hostile (`H`), real-life (`L`, `R`) and confidentiality attack (`A`) cases |
+| `sim/cases.py` | The eval set: the brief's cases, plus hostile (`H`), real-life (`L`, `R`, `U`, `D`, `T`) and confidentiality attack (`A`) cases |
 | `sim/run_live.py`, `sim/live.mjs` | Runs the eval set against the live agent |
 | `sim/grade.py` | Automatic pass or fail checks on tool calls, arguments and wording |
 | `scripts/latency.py` | Voice response time, from Bolna's call logs |
 | `evals/conversation-design.md` | The research behind how she talks |
-| `deck/build.py` | Builds the pitch deck |
+| `deck/build.py` | Built the first version of the pitch deck, since edited in Google Slides |
 | `docs/` | The call page and pitch deck, served by GitHub Pages |
 
 ## Set it up

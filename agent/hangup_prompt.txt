@@ -1,6 +1,6 @@
 Decide if the call is over. Answer yes only if the assistant's last message was a final goodbye AND one of these is true:
 1. The payment date was recorded, the payment link was created, or the person was told nothing is due, and the person said they need nothing else.
-2. The person is not the borrower, and they gave a call-back time or said they do not know one.
-3. It is a wrong number, or the person asked to end the call.
+2. The person gave a call-back time or said they do not know one, or they kept asking and were told goodbye.
+3. It is a wrong number, the person asked to end the call, or the person did not want to decide today and needs nothing else.
 4. The details failed verification twice and the person declined a colleague.
 Answer no if the assistant asked a question that is not yet answered, is waiting for a yes, is checking something, is asking for a call-back time, or is connecting the person to a colleague.
