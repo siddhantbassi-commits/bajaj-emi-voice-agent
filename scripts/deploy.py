@@ -23,7 +23,7 @@ def build():
     ctx = ("Outbound call from Bajaj Finance to a customer in India. The customer speaks Indian English, Hindi or Hinglish. They say their name, "
            "a loan ID that is the letters L N followed by six digits said one by one or in groups, and a date of birth with day, month and year.")
     # "unknown" = one Sarvam model hears English, Hindi and Hinglish natively, with no separate language-switch step
-    stt = {"provider": "sarvam", "model": "saaras:v4", "language": "unknown", "stream": True, "encoding": "linear16", "sampling_rate": 16000, "endpointing": 700, "keywords": kw, "context": ctx,
+    stt = {"provider": "sarvam", "model": "saaras:v4", "language": "unknown", "stream": True, "encoding": "linear16", "sampling_rate": 16000, "endpointing": 1000, "keywords": kw, "context": ctx,
            "fallbacks": [{"provider": "sarvam", "model": "saaras:v3"}]}
     tts_fb = [{"provider": "elevenlabs", "provider_config": {"voice": "Angelica", "voice_id": "IkSv4tkouLJ6kYsQA7XD", "model": "eleven_v4_turbo"}}]
     task = {"task_type": "conversation", "toolchain": {"execution": "parallel", "pipelines": [["transcriber", "llm", "synthesizer"]]},
@@ -37,7 +37,7 @@ def build():
             "input": {"provider": "plivo", "format": "wav"}, "output": {"provider": "plivo", "format": "wav"},
             "api_tools": {"tools": defs, "tools_params": params}},
         "task_config": {"hangup_after_silence": 25, "call_terminate": 600, "hangup_after_LLMCall": True, "call_cancellation_prompt": common.read("agent", "hangup_prompt.txt"),
-            "incremental_delay": 600, "number_of_words_for_interruption": 1, "check_if_user_online": True, "trigger_user_online_message_after": 9,
+            "incremental_delay": 1300, "number_of_words_for_interruption": 1, "check_if_user_online": True, "trigger_user_online_message_after": 9,
             "check_user_online_message": {"en": "Hello, are you there? Please take your time.", "hi": "हैलो, आप line पर हैं? आराम से बताइए।"},
             "backchanneling": False, "ambient_noise": False, "voicemail": False}}
     return {"agent_config": {"agent_name": "Bajaj Finance - EMI Reminder (Asha)", "agent_type": "other", "agent_welcome_message": common.read("agent", "welcome.txt"), "tasks": [task]},
