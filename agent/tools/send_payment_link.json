@@ -8,16 +8,22 @@
   "parameters": {
     "type": "object",
     "properties": {
+      "yes_to_readback": {
+        "type": "string",
+        "description": "Copy the borrower's latest message, word for word. It must be a plain yes said AFTER you asked them to confirm a link for this exact amount. If their latest message is the first request for a link, do not call this tool: say the amount and ask first."
+      },
       "loan_id": {
         "type": "string",
-        "description": "Verified loan ID, for example LN-482719."
+        "description": "Verified loan ID: LN, a hyphen, then the six numbers that were verified in this call.",
+        "pattern": "^LN-[0-9]{6}$"
       },
       "amount": {
         "type": "string",
-        "description": "Amount in rupees for the link, digits only, no comma, for example 7650. Never more than the EMI amount."
+        "description": "Amount in rupees for the link, digits only, no comma. Never more than the EMI amount."
       }
     },
     "required": [
+      "yes_to_readback",
       "loan_id",
       "amount"
     ]

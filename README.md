@@ -1,6 +1,6 @@
 # Asha: EMI reminder voice agent
 
-An outbound voice agent, built on Bolna, for a Bajaj Finance case study. Asha calls a borrower, verifies them, says what is due, then records a payment date or creates a payment link. She speaks English and Hindi, and hands over to a human when she should.
+An outbound voice agent, built on Bolna, for a Bajaj Finance case study. Asha calls a borrower, says what is due, then records a payment date or creates a payment link. She asks who is speaking, verifies the borrower, speaks English, Hindi and Hinglish, and hands over to a human when she should.
 
 **[Talk to Asha](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/)** · [Pitch deck](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/deck.html) ([PDF](docs/deck.pdf)) · [Prompt](agent/prompt.md) · [Tool JSON](agent/tools) · [Eval set](evals/eval-set.md) · [Test log](agent/test-log.md)
 
@@ -11,7 +11,7 @@ Student work by Siddhant Bassi, Mesa School of Business. Mock loans, mock API. N
 ```mermaid
 flowchart LR
   B([Borrower]) <-->|phone or web call| P[Bolna, India routing]
-  P --> STT[Hearing<br>Sarvam saaras:v4<br>backup: Deepgram nova-3]
+  P --> STT[Hearing<br>Sarvam saaras:v4<br>backup: Sarvam saaras:v3]
   STT --> LLM[Thinking<br>gpt-5.4-mini + agent/prompt.md<br>backup: gpt-5.6-luna on Bedrock]
   LLM --> TTS[Speaking<br>Sarvam bulbul:v3<br>backup: ElevenLabs v4 Turbo]
   TTS --> P
@@ -26,15 +26,17 @@ flowchart LR
 
 | Path | What it is |
 |---|---|
-| `agent/prompt.md` | The system prompt. This file is the source of truth. |
+| `agent/prompt.md` | The system prompt, in both languages. `deploy.py` builds a clean English prompt and a clean Hinglish prompt from it. |
 | `agent/tools/*.json` | Five tool definitions. The class key and phone number are placeholders. |
 | `agent/welcome.txt`, `agent/hangup_prompt.txt` | The first line, and when a call may end |
 | `agent/test-log.md` | Results of the latest test run |
 | `scripts/deploy.py` | Creates or updates the live Bolna agent from `agent/` |
 | `scripts/extractions.py` | Adds the questions Bolna answers after each call |
-| `sim/cases.py` | The eval set: 17 brief cases plus hostile and mixed ones |
+| `sim/cases.py` | The eval set: the brief's cases, plus hostile (`H`), real-life (`L`, `R`) and confidentiality attack (`A`) cases |
 | `sim/run_live.py`, `sim/live.mjs` | Runs the eval set against the live agent |
 | `sim/grade.py` | Automatic pass or fail checks on tool calls, arguments and wording |
+| `scripts/latency.py` | Voice response time, from Bolna's call logs |
+| `evals/conversation-design.md` | The research behind how she talks |
 | `docs/` | The call page and pitch deck, served by GitHub Pages |
 
 ## Set it up
@@ -51,6 +53,9 @@ To use your own call page, create a web widget key in Bolna (Developers, Web Wid
 ## Design choices worth knowing
 
 - **The greeting never says "loan".** If a family member answers, the word alone would tell them a loan exists.
+- **Someone else stays someone else.** If a person says they are the husband and then claims to be the borrower, she will not verify them, even with the right details.
+- **She has no loan data to leak before verification.** The prompt and tool files hold no real or sample loan, and the API returns details only after a match.
+- **Two prompts, one per language.** One mixed prompt let Hindi lines slip into English calls.
 - **Every write needs a read-back and a fresh yes.** "Just do it", "maybe" and "yes, but make it 5,000" do not count.
 - **Amounts are capped at the EMI.** The API accepts a ₹99,999 promise on a ₹12,450 EMI, so the prompt has to refuse it.
 - **Hardship has its own transfer tool.** Its caring line is fixed text, so it does not depend on the model.

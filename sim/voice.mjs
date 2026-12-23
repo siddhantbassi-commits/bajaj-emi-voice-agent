@@ -18,8 +18,8 @@ await js("document.getElementById('go').click()"); await js("(async()=>{for(let 
 let shown = 0, next = 0, st = '', saidAt = 0;
 while (Date.now() - t0 < 170000) { await sleep(200);
   const s = JSON.parse(await js("JSON.stringify({s:document.getElementById('status').textContent,q:Date.now()-lastLoud,t:call.getTranscript().map(l=>[l.role,l.text])})"));
-  if (s.s !== st) log('STATUS', st = s.s); if (s.t.length > shown) { s.t.slice(shown).forEach(l => { log(l[0] === 'user' ? '  HEARD' : 'ASHA', l[1]); if (l[0] !== 'user') globalThis.free = Date.now() + 1200 + l[1].length * 78 }); shown = s.t.length }
+  if (s.s !== st) log('STATUS', st = s.s); if (s.t.length > shown) { s.t.slice(shown).forEach(l => { log(l[0] === 'user' ? '  HEARD' : 'ASHA', l[1]); if (l[0] !== 'user') globalThis.free = Date.now() + 500 + l[1].length * 66 }); shown = s.t.length }
   if (/ended|could not|other calls|blocked/.test(s.s)) break;
-  const last = s.t.at(-1); if (last?.[0] === 'assistant' && s.q > 700 && Date.now() > globalThis.free && Date.now() - saidAt > 5000 && next < clips.length && s.t.length > (globalThis.mark ?? 0)) { log('  SAID', lines[next]); globalThis.mark = s.t.length; const d = await js(`sayClip('${clips[next++]}')`); saidAt = Date.now() + d * 1000 } 
+  const last = s.t.at(-1); if (last?.[0] === "assistant" && s.q > 500 && Date.now() > globalThis.free && Date.now() - saidAt > 5000 && next < clips.length && s.t.length > (globalThis.mark ?? 0)) { log('  SAID', lines[next]); globalThis.mark = s.t.length; const d = await js(`sayClip('${clips[next++]}')`); saidAt = Date.now() + d * 1000 } 
   if (next >= clips.length && Date.now() - saidAt > 14000) break; }
 log('run', await js('call.getRunId()')); await js('call.stop()'); await sleep(800); c.kill(); await sleep(400); fs.rmSync(dir, { recursive: true, force: true }); process.exit(0);

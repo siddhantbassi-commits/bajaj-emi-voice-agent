@@ -28,4 +28,4 @@ async function call(job, tries = 0) {
 }
 const out = []; let i = 0;
 await Promise.all(Array.from({ length: Math.min(workers, jobs.length) }, async (_, k) => { await sleep(k * 250); while (i < jobs.length) out.push(await call(jobs[i++])) }));
-process.stdout.write(JSON.stringify(out)); process.exit(0);
+process.stdout.write(JSON.stringify(out), () => process.exit(0));

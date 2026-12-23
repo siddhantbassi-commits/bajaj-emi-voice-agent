@@ -19,11 +19,11 @@ def build():
     defs = [{k: t[k] for k in ("name", "key", "description", "pre_call_message", "parameters")} for t in tools]
     voice = lambda lang: {"provider": "sarvam", "stream": True, "buffer_size": 150, "audio_format": "wav",
         "provider_config": {"voice": "Priya", "voice_id": "priya", "model": "bulbul:v3", "language": lang, "speed": 1.0}}
-    kw = "L N, LN, loan ID, EMI, Bajaj Finance, Asha, Sanjay Kulkarni, Rekha Menon, Manoj Tiwari, payment link, date of birth, rupees"
-    ctx = ("Outbound call from Bajaj Finance to a customer in India about a loan EMI. The customer speaks Indian English, Hindi or Hinglish. They say their name, "
-           "a loan ID that starts with the letters L N followed by six digits, such as L N three zero zero three zero one, and a date of birth such as 15 July 1990 or 9 September 1982.")
+    kw = "L N, LN, loan ID, EMI, Bajaj Finance, Asha, Sanjay, Rekha, Manoj, payment link, date of birth, rupees"
+    ctx = ("Outbound call from Bajaj Finance to a customer in India. The customer speaks Indian English, Hindi or Hinglish. They say their name, "
+           "a loan ID that is the letters L N followed by six digits said one by one or in groups, and a date of birth with day, month and year.")
     # "unknown" = one Sarvam model hears English, Hindi and Hinglish natively, with no separate language-switch step
-    stt = {"provider": "sarvam", "model": "saaras:v4", "language": "unknown", "stream": True, "encoding": "linear16", "sampling_rate": 16000, "endpointing": 500, "keywords": kw, "context": ctx,
+    stt = {"provider": "sarvam", "model": "saaras:v4", "language": "unknown", "stream": True, "encoding": "linear16", "sampling_rate": 16000, "endpointing": 700, "keywords": kw, "context": ctx,
            "fallbacks": [{"provider": "sarvam", "model": "saaras:v3"}]}
     tts_fb = [{"provider": "elevenlabs", "provider_config": {"voice": "Angelica", "voice_id": "IkSv4tkouLJ6kYsQA7XD", "model": "eleven_v4_turbo"}}]
     task = {"task_type": "conversation", "toolchain": {"execution": "parallel", "pipelines": [["transcriber", "llm", "synthesizer"]]},

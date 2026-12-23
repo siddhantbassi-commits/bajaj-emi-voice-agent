@@ -8,9 +8,14 @@
   "parameters": {
     "type": "object",
     "properties": {
+      "yes_to_readback": {
+        "type": "string",
+        "description": "Copy the borrower's latest message, word for word. It must be a plain yes said AFTER you asked them to confirm the loan number, this exact amount and this exact date, all in one question. If their latest message is the date, the amount or the request itself, you have not read it back yet: do not call this tool, read it back and ask first."
+      },
       "loan_id": {
         "type": "string",
-        "description": "Verified loan ID, for example LN-482719."
+        "description": "Verified loan ID: LN, a hyphen, then the six numbers that were verified in this call.",
+        "pattern": "^LN-[0-9]{6}$"
       },
       "promised_date": {
         "type": "string",
@@ -18,10 +23,11 @@
       },
       "amount": {
         "type": "string",
-        "description": "Amount in rupees the borrower will pay, digits only, no comma, for example 7650. Never more than the EMI amount."
+        "description": "Amount in rupees the borrower will pay, digits only, no comma. Never more than the EMI amount."
       }
     },
     "required": [
+      "yes_to_readback",
       "loan_id",
       "promised_date",
       "amount"
