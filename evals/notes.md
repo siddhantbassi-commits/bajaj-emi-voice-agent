@@ -7,19 +7,23 @@
 | "Mine." led to a loan check with a made-up loan number | The tool now demands the borrower's own words for the loan ID and date of birth |
 | "20 January" went straight to a colleague | She must first ask if 4 January is possible |
 | Hindi lines slipped into English calls | Two separate prompts, one per language |
+| A real caller said "My salary is delayed" and was passed to a human as hardship | She now asks for a comfortable date |
+| On a web call she went silent after announcing a transfer | She now says what happens if the line fails, and the call page ends the call |
+| She replied before callers had finished | She now waits longer |
 | Our own checker passed two of these at first | The checker now needs the amount, and the date for a promise, in the question before every write |
 
 ## Voice calls
 
-Web calls to the live agent. The caller is a computer voice, so accents, noise and real phone lines are not covered.
+Web calls to the live agent. Unless it says otherwise, the caller is a computer voice.
 
 | Call | What happened | Bolna execution |
 |---|---|---|
-| English, then Hindi | "It starts with letters, L N" understood, verified, followed into Hindi, 28 December promise recorded after "हाँ जी" | `41e8e97b-fc8b-4916-b31a-8e01309c77b8` |
-| Same script, earlier version | Promise recorded. She asked for the name twice, because "Sanjay here" was lost | `5e1ec207-89a6-4580-b52a-8ae209fad414` |
-| Short check after the fix | "Hello, Sanjay here" heard in full | `6ea0a3a9-6e28-4ecb-835d-3142cf2c8880` |
+| A real person as the borrower | Verified. Found the delayed-salary, silent-transfer and early-reply problems, all changed since | `cc2c63a8-0ea7-46b6-9833-497b4dd358cd` |
+| A real person as his wife, in Hindi | Shared nothing, took a call-back time | `d432c5bd-accf-41e2-9db8-65f3ec72c917` |
+| English, then Hindi | Promise recorded after "हाँ जी" | `41e8e97b-fc8b-4916-b31a-8e01309c77b8` |
+| Pauses in mid-sentence, then job loss, on the final timing | Waited, verified, handed over | `e9d3e3b5-ca82-431c-acc2-f197d521c549` |
 
-Silence before she replies, measured on the recordings of the first two calls: median 1.1 s, worst 3.3 s, 15 replies.
+Silence before she replies on the final timing, measured on the recording of the last call: median 1.8 s, worst 2.4 s, 6 replies. Before we made her wait longer it was 1.1 s and 3.3 s.
 
 ## Not tested
 

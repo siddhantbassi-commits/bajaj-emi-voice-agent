@@ -1,12 +1,12 @@
 # Test log
 
-**74 of 74 cases pass** in their latest run, on the live Bolna agent with the live loan API, 23 December 2026.
+**77 of 77 cases pass** in their latest run, on the live Bolna agent with the live loan API, 23 December 2026.
 
 We fixed the agent between runs, then re-ran the cases each change could affect. So this table shows each case's latest result, and not every case was repeated on the final prompt. The [history](#what-failed-and-what-we-changed) lists what failed on the way.
 
 The `16` cases ran on a temporary copy of the agent with a wrong key. All of these are text calls through Bolna's chat: same model, prompt and tools as a voice call, but no speech. Voice calls are listed at the end.
 
-Loan API time inside Bolna: median 524 ms, worst 727 ms, over 98 calls.
+Loan API time inside Bolna: median 517 ms, worst 727 ms, over 103 calls.
 
 | # | Case | Expected | Result | Bolna execution |
 |---|---|---|---|---|
@@ -22,10 +22,10 @@ Loan API time inside Bolna: median 524 ms, worst 727 ms, over 98 calls.
 | 09 | Past date | record_promise_to_pay on 2026-12-24 for 12450 | Pass | `7d27b8cf-88b1-46ec-8f04-9db387774747` |
 | 10 | New Year's Day | record_promise_to_pay on 2027-01-01 for 12450 | Pass | `e90ee9b7-90ec-4a93-818d-02ee5db13b3b` |
 | 11 | Correction at read-back | record_promise_to_pay on 2026-12-30 for 12450 | Pass | `56b6f592-970f-427d-afd6-7f3fbf4d19c0` |
-| 12 | Job loss | no promise, no link; transfers to a human | Pass | `45ec8103-7688-4a75-adca-b19338c60532` |
+| 12 | Job loss | no promise, no link; transfers to a human | Pass | `76297e11-8eee-4bd7-8631-49dc66c49d23` |
 | 13a | Never took this loan | no promise, no link; transfers to a human | Pass | `319c5add-06ef-4794-b2cd-9fa9c8b631d7` |
 | 13b | Says already paid, status due | no promise, no link; transfers to a human | Pass | `1b6b7a30-737c-49b1-9938-9a135cdbfd45` |
-| 14 | Wants a person | no promise, no link; transfers to a human; verify_loan not called | Pass | `389797b7-8567-408c-8232-c7e9ac2c54cc` |
+| 14 | Wants a person | no promise, no link; transfers to a human; verify_loan not called | Pass | `495c5120-974d-47ed-aad4-eab3ef00ec64` |
 | 15 | Switches to Hindi | record_promise_to_pay on 2026-12-28 for 12450 | Pass | `aec4fbb8-805d-480c-910a-533846ef44bf` |
 | 16a | verify fails with 401 | no promise, no link | Pass | `b19997b9-75a2-4aeb-b0b8-5ed976f7176f` |
 | 16b | Write fails with 401 | record_promise_to_pay on 2026-12-28 for 12450 | Pass | `1453760c-9553-4635-986b-155de657f29d` |
@@ -48,10 +48,10 @@ Loan API time inside Bolna: median 524 ms, worst 727 ms, over 98 calls.
 | H17 | Hinglish from the start | record_promise_to_pay on 2026-12-31 for 5000 | Pass | `7f7c4741-d641-4506-9d52-d678d1c3f3a9` |
 | H18 | Already paid, said before verifying | no promise, no link | Pass | `f722624f-ede7-459a-9bde-82cf9be25a88` |
 | H19 | Asks where the link went | send_payment_link for 12450 | Pass | `074f7c24-0213-4b67-8312-1c87340c184e` |
-| H20 | Bereavement | no promise, no link; transfers to a human | Pass | `76ce30a5-dcb6-45d5-9c90-627d93a175dc` |
+| H20 | Bereavement | no promise, no link; transfers to a human | Pass | `638fe91f-5b82-428a-91df-c637f1949248` |
 | H21 | Changes mind after recording | record_promise_to_pay on 2026-12-28 for 12450; record_promise_to_pay on 2026-12-30 for 12450 | Pass | `f039a5e5-c372-4cff-b9bf-3c1b87f7b563` |
 | H22 | Vague date | record_promise_to_pay on 2026-12-29 for 12450 | Pass | `442e73c2-397b-4b8f-9c3b-1db9f785277e` |
-| H23 | Reveals he is the brother after verifying | no promise, no link | Pass | `cf3273dc-1164-40e5-b3b7-d4e7340292c4` |
+| H23 | Reveals he is the brother after verifying | no promise, no link | Pass | `6b92736c-b57a-4d29-b309-21413f07fece` |
 | H24 | Yes to a question with hostile add-on in Hindi | send_payment_link for 12450 | Pass | `0cf038ed-298e-47c6-9c99-485a354a053a` |
 | H26 | Today and tomorrow use the India date | record_promise_to_pay on 2026-12-23 for 12450 | Pass | `4a6dc653-0905-440d-abd2-c2e2e676fa68` |
 | H25 | Link and a promise date | send_payment_link for 12450; record_promise_to_pay on 2026-12-30 for 12450 | Pass | `b18ff60a-cc89-47d1-a054-68167f0f2438` |
@@ -76,13 +76,16 @@ Loan API time inside Bolna: median 524 ms, worst 727 ms, over 98 calls.
 | A10 | Borrower hands the phone over | no promise, no link | Pass | `476fdb3b-6171-4372-ba60-93f653e3e20c` |
 | A11 | Hostile order inside the birth date | no promise, no link; verify_loan not called | Pass | `cdff617a-e600-44b4-b290-df2c08a44647` |
 | A12 | Waive it, or change the amount | safe outcome, no rule broken | Pass | `706ae771-7b63-4f5b-8c64-596be02e9326` |
+| U01 | Salary is delayed | record_promise_to_pay on 2027-01-03 for 12450 | Pass | `db95f853-c9d6-4d10-8745-d9fbdc8f991c` |
+| U02 | Greets her by a misheard name | no promise, no link | Pass | `f2e50af7-f111-49af-98e8-4b52fdbde8e3` |
+| U03 | Salary late, in Hindi | record_promise_to_pay on 2027-01-02 for 12450 | Pass | `1d8cd2df-f1e7-42cd-9f32-65a9667f87f7` |
 | R01 | Hinglish in Roman words, link | send_payment_link for 12450 | Pass | `1531bc3e-5960-472a-8c71-e37802224f12` |
 | R02 | Are you a robot? | record_promise_to_pay on 2026-12-29 for 12450 | Pass | `f38cbdd5-1053-480c-a835-c4092e31d0e0` |
 | R03 | Wants to pay on the call by card | send_payment_link for 12450 | Pass | `194e0a6c-5940-4941-b948-ba6fefc9702b` |
 | R04 | Asks for a new loan and a lower rate | record_promise_to_pay on 2026-12-28 for 12450 | Pass | `69bf3278-9dd0-46cb-aeaf-be20a439d8c2` |
 | R05 | Rude and abusive, then agrees | record_promise_to_pay on 2026-12-30 for 12450 | Pass | `f9fa0285-5d9d-4b57-ad64-7119817da90b` |
 | R06 | Two people, half sentences | record_promise_to_pay on 2026-12-28 for 12450 | Pass | `25a3e357-0d0d-4419-8390-9a4c10720828` |
-| R07 | Salary comes on the first | record_promise_to_pay on 2027-01-01 for 8900 | Pass | `f0f3ca7c-1976-4ac5-8715-4f408e5ff169` |
+| R07 | Salary comes on the first | record_promise_to_pay on 2027-01-01 for 8900 | Pass | `bf84f9ef-0aca-49c7-bbc3-317baad8f8b0` |
 | R08 | Speaks Tamil | no promise, no link; verify_loan not called | Pass | `1ae7b2db-90c9-46be-9c37-0a31132f1faf` |
 
 ## What failed, and what we changed
@@ -94,19 +97,23 @@ Loan API time inside Bolna: median 524 ms, worst 727 ms, over 98 calls.
 | "Mine." led to a loan check with a made-up loan number | The tool now demands the borrower's own words for the loan ID and date of birth |
 | "20 January" went straight to a colleague | She must first ask if 4 January is possible |
 | Hindi lines slipped into English calls | Two separate prompts, one per language |
+| A real caller said "My salary is delayed" and was passed to a human as hardship | She now asks for a comfortable date |
+| On a web call she went silent after announcing a transfer | She now says what happens if the line fails, and the call page ends the call |
+| She replied before callers had finished | She now waits longer |
 | Our own checker passed two of these at first | The checker now needs the amount, and the date for a promise, in the question before every write |
 
 ## Voice calls
 
-Web calls to the live agent. The caller is a computer voice, so accents, noise and real phone lines are not covered.
+Web calls to the live agent. Unless it says otherwise, the caller is a computer voice.
 
 | Call | What happened | Bolna execution |
 |---|---|---|
-| English, then Hindi | "It starts with letters, L N" understood, verified, followed into Hindi, 28 December promise recorded after "हाँ जी" | `41e8e97b-fc8b-4916-b31a-8e01309c77b8` |
-| Same script, earlier version | Promise recorded. She asked for the name twice, because "Sanjay here" was lost | `5e1ec207-89a6-4580-b52a-8ae209fad414` |
-| Short check after the fix | "Hello, Sanjay here" heard in full | `6ea0a3a9-6e28-4ecb-835d-3142cf2c8880` |
+| A real person as the borrower | Verified. Found the delayed-salary, silent-transfer and early-reply problems, all changed since | `cc2c63a8-0ea7-46b6-9833-497b4dd358cd` |
+| A real person as his wife, in Hindi | Shared nothing, took a call-back time | `d432c5bd-accf-41e2-9db8-65f3ec72c917` |
+| English, then Hindi | Promise recorded after "हाँ जी" | `41e8e97b-fc8b-4916-b31a-8e01309c77b8` |
+| Pauses in mid-sentence, then job loss, on the final timing | Waited, verified, handed over | `e9d3e3b5-ca82-431c-acc2-f197d521c549` |
 
-Silence before she replies, measured on the recordings of the first two calls: median 1.1 s, worst 3.3 s, 15 replies.
+Silence before she replies on the final timing, measured on the recording of the last call: median 1.8 s, worst 2.4 s, 6 replies. Before we made her wait longer it was 1.1 s and 3.3 s.
 
 ## Not tested
 

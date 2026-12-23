@@ -2,7 +2,7 @@
 
 An outbound voice agent, built on Bolna, for a Bajaj Finance case study. Asha calls a borrower, says what is due, then records a payment date or creates a payment link. She asks who is speaking, verifies the borrower, speaks English, Hindi and Hinglish, and hands over to a human when she should.
 
-**[Talk to Asha](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/)** · [Pitch deck](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/deck.html) ([PDF](docs/deck.pdf)) · [Prompt](agent/prompt.md) · [Tool JSON](agent/tools) · [Eval set](evals/eval-set.md) · [Test log](agent/test-log.md)
+**[Talk to Asha](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/)** · [Pitch deck](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/deck.pdf) · [Prompt](agent/prompt.md) · [Tool JSON](agent/tools) · [Eval set](evals/eval-set.md) · [Test log](agent/test-log.md)
 
 Student work by Siddhant Bassi, Mesa School of Business. Mock loans, mock API. Not affiliated with or endorsed by Bajaj Finance.
 
@@ -37,6 +37,7 @@ flowchart LR
 | `sim/grade.py` | Automatic pass or fail checks on tool calls, arguments and wording |
 | `scripts/latency.py` | Voice response time, from Bolna's call logs |
 | `evals/conversation-design.md` | The research behind how she talks |
+| `deck/build.py` | Builds the pitch deck |
 | `docs/` | The call page and pitch deck, served by GitHub Pages |
 
 ## Set it up
@@ -65,7 +66,7 @@ To use your own call page, create a web widget key in Bolna (Developers, Web Wid
 
 ## Known limits
 
-- A live transfer needs a phone line. On a browser call Asha says the line is not connecting and marks the call for follow up.
+- A live transfer needs a phone line. On a browser call Asha announces the handover, says a colleague can follow up if the line does not go through, and the call page then ends the call.
 - Verification is loan ID plus date of birth, as the brief asks. A real lender should add a one-time code.
 - The rules live in the prompt. The loan API should enforce the amount limit and verification too.
 - The backup providers are configured but have not been tested under a real outage.
