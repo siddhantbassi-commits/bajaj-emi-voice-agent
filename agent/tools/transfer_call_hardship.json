@@ -1,10 +1,10 @@
 {
   "name": "transfer_call_hardship",
   "key": "transfer_call",
-  "description": "Transfer a borrower in hardship to a human colleague. Call it at once, as your next action and without writing any words, when the person says they lost their job, are ill, had a death or emergency in the family, have no money, or cannot pay at all. Never ask for a date or an amount first. The system speaks a caring line for you.",
+  "description": "Transfer a borrower in hardship to a human colleague. Call it at once, as your next action and without writing any words, when the person says they lost their job, are ill, had a death or emergency in the family, have no income, or cannot pay at all. A delayed salary, or being short of money for a few days, is NOT hardship: do not call this, ask which date would be comfortable. Never ask for a date or an amount first. The system speaks a caring line for you.",
   "pre_call_message": {
-    "en": "I am so sorry to hear that. Please do not worry about this call. Let me connect you to a colleague who can help you.",
-    "hi": "यह सुनकर मुझे बहुत दुख हुआ। आप बिल्कुल चिंता मत कीजिए। मैं आपको अपने colleague से connect कर रही हूँ, वे आपकी मदद करेंगे।"
+    "en": "I am so sorry to hear that. Please do not worry about this call. Let me connect you to a colleague who can help you. If the line does not go through, I have marked this call, so that a colleague can follow up with you.",
+    "hi": "यह सुनकर मुझे बहुत दुख हुआ। आप बिल्कुल चिंता मत कीजिए। मैं आपको अपने colleague से connect कर रही हूँ। अगर line न लगे, तो मैंने यह call mark कर दी है, ताकि colleague आपसे बात कर सकें।"
   },
   "parameters": {
     "type": "object",

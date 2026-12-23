@@ -92,12 +92,12 @@ const draw = v => bars.forEach((b, i) => b.style.height = Math.max(8, Math.min(1
 draw(0);
 const problems = { microphone_denied: 'The microphone is blocked. Allow it in the address bar, then press the button again.', at_capacity: 'Asha is on other calls right now. Please try again in a minute.',
   connect_failed: 'The call could not connect. Some office and campus networks block calls: try mobile data, then press the button again.', autoplay_blocked: 'Your browser blocked the sound. Press the button again.' };
-let call, live = false;
+let call, live = false, loudAt = 0, handover = 0;
 function idle(text) { live = false; go.textContent = 'Take the call'; go.className = ''; go.disabled = false; mute.hidden = true; draw(0); if (text) status.textContent = text; }
 function lines() { talk.hidden = false; talk.replaceChildren(...call.getTranscript().map(l => { const li = document.createElement('li'); if (l.role === 'user') li.className = 'you'; li.textContent = l.text; return li; })); talk.scrollTop = talk.scrollHeight; }
 go.onclick = async () => {
   if (live) return call.stop();
-  go.disabled = true; status.textContent = 'Connecting…'; talk.replaceChildren(); talk.hidden = true; let failed = false;
+  go.disabled = true; status.textContent = 'Connecting…'; talk.replaceChildren(); talk.hidden = true; handover = 0; let failed = false;
   try {
     status.textContent = 'Please allow the microphone…';
     try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()); }   // ask first, so a slow answer never wastes a call
@@ -105,10 +105,13 @@ go.onclick = async () => {
     status.textContent = 'Connecting…';
     call = new BolnaWebCall({ publicKey: 'pk_1cd867d1b0d86ca610b792c489d09d3e', agentId: 'a16881b6-9f31-4ed5-b475-557d6f6b5325', transcript: 'final' });
     call.on('call-start', () => { live = true; go.disabled = false; go.textContent = 'End call'; go.className = 'end'; mute.hidden = false; mute.textContent = 'Mute'; status.textContent = 'On the call. Speak naturally, you can interrupt her.'; });
-    call.on('volume-level', draw);
-    call.on('transcript', lines);
+    call.on('volume-level', v => { draw(v); if (v > .01) loudAt = Date.now(); });
+    call.on('transcript', () => { lines(); const last = call.getTranscript().at(-1);   // a browser call cannot be transferred, so end it cleanly once she has said so
+      if (!handover && last?.role !== 'user' && /marked this call|call mark/.test(last?.text ?? '')) { handover = Date.now(); const t = setInterval(() => {
+        if (!live) return clearInterval(t);
+        if (Date.now() - handover > 9000 && Date.now() - loudAt > 1800) { clearInterval(t); handover = 2; call.stop(); } }, 300); } });
     call.on('error', e => { failed = true; idle(problems[e.code] || 'The call could not start. Please try again.'); console.warn(e.code, e.message); });
-    call.on('call-end', () => idle(failed ? '' : 'Call ended. Press the button to take another.'));
+    call.on('call-end', () => idle(failed ? '' : handover ? 'Asha has handed this call to a human colleague. On a phone line, you would be speaking to them now.' : 'Call ended. Press the button to take another.'));
     await call.start();
   } catch (e) { if (!failed) idle('The call could not start. Please try again.'); console.warn(e); }
 };

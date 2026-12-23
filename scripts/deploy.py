@@ -19,7 +19,7 @@ def build():
     defs = [{k: t[k] for k in ("name", "key", "description", "pre_call_message", "parameters")} for t in tools]
     voice = lambda lang: {"provider": "sarvam", "stream": True, "buffer_size": 150, "audio_format": "wav",
         "provider_config": {"voice": "Priya", "voice_id": "priya", "model": "bulbul:v3", "language": lang, "speed": 1.0}}
-    kw = "L N, LN, loan ID, EMI, Bajaj Finance, Asha, Sanjay, Rekha, Manoj, payment link, date of birth, rupees"
+    kw = "L N, LN, loan ID, EMI, Bajaj Finance, Asha, Namaste Asha, payment link, date of birth, rupees"
     ctx = ("Outbound call from Bajaj Finance to a customer in India. The customer speaks Indian English, Hindi or Hinglish. They say their name, "
            "a loan ID that is the letters L N followed by six digits said one by one or in groups, and a date of birth with day, month and year.")
     # "unknown" = one Sarvam model hears English, Hindi and Hinglish natively, with no separate language-switch step
