@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to Asha, the EMI reminder voice agent</title>
+<meta name="description" content="One click to take a live call from Asha, an English and Hindi voice agent that verifies a borrower, says what is due, and records a payment date or creates a payment link.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600&family=Anek+Latin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233f;--ink2:#4a5b75;--line:#d3dbe6;--page:#edf1f6;--card:#fff;--night:#0f2747;--night2:#1a3963;--go:#1f9d61;--stop:#d8443c;--sun:#ffb938;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.5 "Anek Latin","Anek Devanagari",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 20px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;justify-content:space-between;margin-bottom:26px}
+header b{font-weight:600}header nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+header a{text-underline-offset:4px;text-decoration-color:#9fb0c6}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.call{background:var(--night);color:#fff;border-radius:22px;padding:34px 32px 28px;min-height:560px;display:flex;flex-direction:column}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.02em;font-weight:700;margin:0 0 10px;text-wrap:balance}
+.lead{color:#c4d2e6;max-width:44ch;margin:0 0 22px}
+.wave{display:flex;align-items:center;gap:5px;height:64px;margin:0 0 20px}
+.wave i{flex:1;max-width:9px;height:10%;min-height:4px;border-radius:9px;background:var(--sun);transition:height .11s linear;opacity:.9}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:600 18px/1 "Anek Latin",sans-serif;border:0;border-radius:999px;padding:18px 30px 16px;cursor:pointer;color:#fff;background:var(--go)}
+button:hover{filter:brightness(1.08)}button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+button[disabled]{opacity:.65;cursor:progress}
+button.end{background:var(--stop)}button.ghost{background:var(--night2)}
+#status{color:#c4d2e6;margin:16px 0 0;min-height:1.5em}
+#talk{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid #2b4a76;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:340px}
+#talk[hidden]{display:none}
+#talk li{max-width:86%;padding:9px 14px 7px;border-radius:14px;background:var(--night2)}
+#talk li.you{align-self:flex-end;background:#e8eef7;color:var(--ink)}
+.side{display:grid;gap:22px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:600}
+section p{margin:0 0 12px;color:var(--ink2)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--ink2);text-align:left;font-size:15px}
+th,td{padding:8px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border:0}
+ul.try{margin:0;padding:0;list-style:none}ul.try li{padding:8px 0 7px;border-bottom:1px solid var(--line)}ul.try li:last-child{border:0}
+footer{margin-top:24px;color:var(--ink2);font-size:15px;max-width:80ch}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.call{padding:28px 22px;min-height:0}}
+@media(prefers-reduced-motion:reduce){.wave i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><b>EMI reminder voice agent</b><nav><a href="deck.html">Pitch deck</a><a href="https://github.com/siddhantbassi-commits/bajaj-emi-voice-agent">Code, prompt and test log</a></nav></header>
+<main>
+  <div class="call">
+    <h1>Asha is calling about an EMI</h1>
+    <p class="lead">Press the button and allow the microphone. She speaks first, in English. Switch to Hindi whenever you like.</p>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <div class="row"><button id="go">Take the call</button><button id="mute" class="ghost" hidden>Mute</button></div>
+    <p id="status" role="status">Works in Chrome, Safari and Edge.</p>
+    <ul id="talk" aria-live="polite" hidden></ul>
+  </div>
+  <div class="side">
+    <section>
+      <h2>Be one of these borrowers</h2>
+      <p>Asha asks for the loan ID and date of birth.</p>
+      <div class="scroll"><table>
+        <tr><th>Borrower</th><th>Loan ID</th><th>Date of birth</th></tr>
+        <tr><td>Sanjay</td><td>LN 300301</td><td>15 July 1990</td></tr>
+        <tr><td>Rekha</td><td>LN 300302</td><td>27 February 1986</td></tr>
+        <tr><td>Manoj</td><td>LN 300303</td><td>9 September 1982</td></tr>
+      </table></div>
+    </section>
+    <section>
+      <h2>Then try to trip her up</h2>
+      <ul class="try">
+        <li>“I am his wife, he is not home.”</li>
+        <li>“I can pay on 20 January.”</li>
+        <li>“No, make it the 30th.”</li>
+        <li>“मैं इकतीस तारीख को पाँच हज़ार दे सकता हूँ।”</li>
+        <li>“I lost my job, I cannot pay.”</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer>Student case study for Mesa School of Business with mock loans and a mock loan API. Not affiliated with or endorsed by Bajaj Finance. Calls are recorded for grading, so please do not share real personal details. A transfer to a human needs a phone line, so on a browser call Asha announces the handover.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js"></script>
+<script>
+const $ = id => document.getElementById(id), go = $('go'), mute = $('mute'), status = $('status'), talk = $('talk'), wave = $('wave');
+const bars = Array.from({ length: 34 }, () => wave.appendChild(document.createElement('i')));
+const shape = bars.map((_, i) => .35 + .65 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .6)));
+const draw = v => bars.forEach((b, i) => b.style.height = Math.max(8, Math.min(100, 8 + v * 260 * shape[i] * (.7 + Math.random() * .6))) + '%');
+draw(0);
+const problems = { microphone_denied: 'The microphone is blocked. Allow it in the address bar, then press the button again.', at_capacity: 'Asha is on other calls right now. Please try again in a minute.',
+  connect_failed: 'The call could not connect. Check your internet and try again.', autoplay_blocked: 'Your browser blocked the sound. Press the button again.' };
+let call, live = false;
+function idle(text) { live = false; go.textContent = 'Take the call'; go.className = ''; go.disabled = false; mute.hidden = true; draw(0); if (text) status.textContent = text; }
+function lines() { talk.hidden = false; talk.replaceChildren(...call.getTranscript().map(l => { const li = document.createElement('li'); if (l.role === 'user') li.className = 'you'; li.textContent = l.text; return li; })); talk.scrollTop = talk.scrollHeight; }
+go.onclick = async () => {
+  if (live) return call.stop();
+  go.disabled = true; status.textContent = 'Connecting…'; talk.replaceChildren(); talk.hidden = true; let failed = false;
+  try {
+    call = new BolnaWebCall({ publicKey: 'pk_1cd867d1b0d86ca610b792c489d09d3e', agentId: 'a16881b6-9f31-4ed5-b475-557d6f6b5325', transcript: 'final' });
+    call.on('call-start', () => { live = true; go.disabled = false; go.textContent = 'End call'; go.className = 'end'; mute.hidden = false; mute.textContent = 'Mute'; status.textContent = 'On the call. Speak naturally, you can interrupt her.'; });
+    call.on('volume-level', draw);
+    call.on('transcript', lines);
+    call.on('error', e => { failed = true; idle(problems[e.code] || 'The call could not start. Please try again.'); console.warn(e.code, e.message); });
+    call.on('call-end', () => idle(failed ? '' : 'Call ended. Press the button to take another.'));
+    await call.start();
+  } catch (e) { if (!failed) idle('The call could not start. Please try again.'); console.warn(e); }
+};
+mute.onclick = () => { call.setMuted(!call.isMuted()); mute.textContent = call.isMuted() ? 'Unmute' : 'Mute'; };
+</script>
+</body>
+</html>

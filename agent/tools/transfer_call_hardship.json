@@ -1,0 +1,31 @@
+{
+  "name": "transfer_call_hardship",
+  "key": "transfer_call",
+  "description": "Transfer a borrower in hardship to a human colleague. Call it at once, as your next action and without writing any words, when the person says they lost their job, are ill, had a death or emergency in the family, have no money, or cannot pay at all. Never ask for a date or an amount first. The system speaks a caring line for you.",
+  "pre_call_message": {
+    "en": "I am really sorry to hear that. Please do not worry about this call. I am connecting you to a colleague now who can help.",
+    "hi": "यह सुनकर बहुत दुख हुआ। आप चिंता मत कीजिए। मैं आपको अपने सहकर्मी से जोड़ रही हूँ, वे आपकी मदद करेंगे।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "call_sid": {
+        "type": "string",
+        "description": "unique call id"
+      }
+    },
+    "required": [
+      "call_sid"
+    ]
+  },
+  "value": {
+    "method": "POST",
+    "param": {
+      "call_transfer_number": "${TRANSFER_NUMBER}",
+      "call_sid": "%(call_sid)s"
+    },
+    "url": null,
+    "api_token": null,
+    "headers": {}
+  }
+}
