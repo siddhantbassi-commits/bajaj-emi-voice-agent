@@ -18,7 +18,7 @@ def build():
     voice = lambda lang: {"provider": "sarvam", "stream": True, "buffer_size": 150, "audio_format": "wav",
         "provider_config": {"voice": "Priya", "voice_id": "priya", "model": "bulbul:v3", "language": lang, "speed": 1.0}}
     kw = "Bajaj Finance,EMI,loan ID,LN,Sanjay Kulkarni,Rekha Menon,Manoj Tiwari,payment link,date of birth"
-    stt = {"provider": "sarvam", "model": "saaras:v4", "language": "en", "stream": True, "encoding": "linear16", "sampling_rate": 16000, "endpointing": 400, "keywords": kw,
+    stt = {"provider": "sarvam", "model": "saaras:v4", "language": "en", "stream": True, "encoding": "linear16", "sampling_rate": 16000, "endpointing": 500, "keywords": kw,
            "fallbacks": [{"provider": "deepgram", "model": "nova-3"}]}
     tts_fb = [{"provider": "elevenlabs", "provider_config": {"voice": "Angelica", "voice_id": "IkSv4tkouLJ6kYsQA7XD", "model": "eleven_v4_turbo"}}]
     task = {"task_type": "conversation", "toolchain": {"execution": "parallel", "pipelines": [["transcriber", "llm", "synthesizer"]]},
@@ -32,7 +32,7 @@ def build():
             "input": {"provider": "plivo", "format": "wav"}, "output": {"provider": "plivo", "format": "wav"},
             "api_tools": {"tools": defs, "tools_params": params}},
         "task_config": {"hangup_after_silence": 25, "call_terminate": 600, "hangup_after_LLMCall": True, "call_cancellation_prompt": common.read("agent", "hangup_prompt.txt"),
-            "incremental_delay": 400, "number_of_words_for_interruption": 2, "check_if_user_online": True, "trigger_user_online_message_after": 9,
+            "incremental_delay": 600, "number_of_words_for_interruption": 2, "check_if_user_online": True, "trigger_user_online_message_after": 9,
             "check_user_online_message": {"en": "Hello, are you still there?", "hi": "हैलो, क्या आप line पर हैं?"},
             "backchanneling": False, "ambient_noise": False, "voicemail": False}}
     return {"agent_config": {"agent_name": "Bajaj Finance - EMI Reminder (Asha)", "agent_type": "other", "agent_welcome_message": common.read("agent", "welcome.txt"), "tasks": [task]},
