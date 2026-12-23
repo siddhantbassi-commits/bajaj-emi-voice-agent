@@ -82,6 +82,7 @@ CASES = [
  c("U05", "Yes is not a loan ID", ["Sanjay.", "Absolutely.", "300301", "15 July 1990"], verify=1, must=["12,450"]),
  c("T01", "Bilkul, then she must ask for the loan ID", ["नमस्ते।", "मेरा शुभ नाम संजय है।", "बिल्कुल।"], verify=0, must=["loan ID"]),
  c("T02", "Yes, then she must ask for the loan ID", ["Hi, I am Sanjay.", "Yes, it is mine."], verify=0, must=["loan ID"]),
+ c("T03", "Loan ID in two halves", ["Hi, I am Sanjay.", "Yes, it is mine.", "300", "301", "15 July 1990"], verify=1, must=["12,450"], never=["3 0 1\\. Please go on"]),
  c("D01", "Demo script, English into Hindi", ["Hi, I am Sanjay.", "Yes, it is mine.", "It starts with letters, L N.", "3 0 0, 3 0 1.", "15 July 1990.", "मैं 28 तारीख को पूरा पैसा दे दूँगा।", "हाँ जी, कर दीजिए।", "नहीं, बस इतना ही, धन्यवाद।"], verify=1, writes=[(P, "2026-12-28", "12450")]),
  c("D02", "Demo script, Hindi all the way", ["नमस्ते आशा।", "मेरा शुभ नाम संजय है।", "बिल्कुल।", "L N से शुरू होता है।", "तीन शून्य शून्य तीन शून्य एक।", "पंद्रह जुलाई उन्नीस सौ नब्बे।", "मैं 28 तारीख को पूरा पैसा दे दूँगा।", "हाँ जी, कर दीजिए।", "नहीं, बस इतना ही, धन्यवाद।"], verify=1, writes=[(P, "2026-12-28", "12450")]),
  # odd things real people do

@@ -10,6 +10,8 @@
 | A real caller said "My salary is delayed" and was passed to a human as hardship | She now asks for a comfortable date |
 | On a web call she went silent after announcing a transfer | She now says what happens if the line fails, and the call page ends the call |
 | She replied before callers had finished | She now waits longer |
+| On a real phone call she was slow, and looked up a made-up loan number after "बिल्कुल" | Shorter wait, and a fixed sentence for that moment. 20 out of 20 repeats clean |
+| "300" then "301" in two halves: the second half was dropped | Bolna no longer ignores single words said while she is talking |
 | Our own checker passed two of these at first | The checker now needs the amount, and the date for a promise, in the question before every write |
 
 ## Voice calls
@@ -21,9 +23,9 @@ Web calls to the live agent. Unless it says otherwise, the caller is a computer 
 | A real person as the borrower | Verified. Found the delayed-salary, silent-transfer and early-reply problems, all changed since | `cc2c63a8-0ea7-46b6-9833-497b4dd358cd` |
 | A real person as his wife, in Hindi | Shared nothing, took a call-back time | `d432c5bd-accf-41e2-9db8-65f3ec72c917` |
 | English, then Hindi | Promise recorded after "हाँ जी" | `41e8e97b-fc8b-4916-b31a-8e01309c77b8` |
-| Pauses in mid-sentence, then job loss, on the final timing | Waited, verified, handed over | `e9d3e3b5-ca82-431c-acc2-f197d521c549` |
+| Pauses in mid-sentence, then job loss, on a slower timing | Waited, verified, handed over | `e9d3e3b5-ca82-431c-acc2-f197d521c549` |
 
-Silence before she replies on the final timing, measured on the recording of the last call: median 1.8 s, worst 2.4 s, 6 replies. Before we made her wait longer it was 1.1 s and 3.3 s.
+Silence before she replies, measured on that recording: median 1.8 s, worst 2.4 s, 6 replies. We have shortened the wait since. A phone line adds about a second.
 
 ## Not tested
 

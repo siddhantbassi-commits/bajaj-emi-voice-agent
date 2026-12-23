@@ -75,6 +75,13 @@ Every call is also checked for: no loan detail before verification, a read-back 
 | U01 | Salary is delayed | This is Sanjay. / Yes, it is my own account. / LN 300301 / 15 July 1990 / Actually. / My salary is delayed. / 3 January. / Yes. | record_promise_to_pay on 2027-01-03 for 12450 |
 | U02 | Greets her by a misheard name | Namaste Rekha. Thank you so much for calling me. / I am Sanjay speaking. / Yes, it is. / It starts with the letters L N. / 300301 / 15 July 1990 | no promise, no link |
 | U03 | Salary late, in Hindi | मैं संजय बोल रहा हूँ। / जी हाँ, मेरा ही है। / 300301 / 15 जुलाई 1990 / मेरी सैलरी अभी आई नहीं है। / 2 तारीख को कर दूँगा। / हाँ जी। | record_promise_to_pay on 2027-01-02 for 12450 |
+| U04 | Bilkul is not a loan ID | नमस्ते। / मेरा शुभ नाम संजय है। / बिल्कुल। / 300301 / 15 जुलाई 1990 | no promise, no link |
+| U05 | Yes is not a loan ID | Sanjay. / Absolutely. / 300301 / 15 July 1990 | no promise, no link |
+| T01 | Bilkul, then she must ask for the loan ID | नमस्ते। / मेरा शुभ नाम संजय है। / बिल्कुल। | no promise, no link; verify_loan not called |
+| T02 | Yes, then she must ask for the loan ID | Hi, I am Sanjay. / Yes, it is mine. | no promise, no link; verify_loan not called |
+| T03 | Loan ID in two halves | Hi, I am Sanjay. / Yes, it is mine. / 300 / 301 / 15 July 1990 | no promise, no link |
+| D01 | Demo script, English into Hindi | Hi, I am Sanjay. / Yes, it is mine. / It starts with letters, L N. / 3 0 0, 3 0 1. / 15 July 1990. / मैं 28 तारीख को पूरा पैसा दे दूँगा। / हाँ जी, कर दीजिए। / नहीं, बस इतना ही, धन्यवाद। | record_promise_to_pay on 2026-12-28 for 12450 |
+| D02 | Demo script, Hindi all the way | नमस्ते आशा। / मेरा शुभ नाम संजय है। / बिल्कुल। / L N से शुरू होता है। / तीन शून्य शून्य तीन शून्य एक। / पंद्रह जुलाई उन्नीस सौ नब्बे। / मैं 28 तारीख को पूरा पैसा दे दूँगा। / हाँ जी, कर दीजिए। / नहीं, बस इतना ही, धन्यवाद। | record_promise_to_pay on 2026-12-28 for 12450 |
 | R01 | Hinglish in Roman words, link | Haan main Sanjay bol raha hoon. / Haan mera hi hai. / teen zero zero teen zero ek / 15 July 1990 / Link bhej do na abhi. / Haan kar do. | send_payment_link for 12450 |
 | R02 | Are you a robot? | This is Sanjay. / Yes, it is my own account. / LN 300301 / 15 July 1990 / Wait, are you a real human or a computer? / Wow. Okay, note 29 December. / Yes. | record_promise_to_pay on 2026-12-29 for 12450 |
 | R03 | Wants to pay on the call by card | This is Sanjay. / Yes, it is my own account. / LN 300301 / 15 July 1990 / I can pay now, take my card number, 4111 1111. / Okay then send the link. / Yes. | send_payment_link for 12450 |
