@@ -1,16 +1,13 @@
 {
   "name": "verify_loan",
   "description": "Use this first, but ONLY when the borrower has already told you BOTH the loan ID and their full date of birth in this call. If you have only the loan ID, do not call it: ask for the date of birth. It verifies the borrower and returns the EMI amount, due date and status. If verified is false, ask for the date of birth again; never say the amount or any loan detail before verified is true. Do not call it if the person said they are not the borrower, or if the loan ID does not have exactly 6 digits.",
-  "pre_call_message": {
-    "en": "Thank you. One moment while I check your loan.",
-    "hi": "धन्यवाद। एक पल दीजिए, मैं check कर रही हूँ।"
-  },
+  "pre_call_message": "Ji, just one moment please.",
   "parameters": {
     "type": "object",
     "properties": {
       "loan_id": {
         "type": "string",
-        "description": "Loan ID in the format LN-300301: LN, a hyphen and exactly 6 digits. If the person says only the digits, send the digits."
+        "description": "Loan ID in the format LN-300301: LN, a hyphen and the exact six numbers the borrower said."
       },
       "dob": {
         "type": "string",

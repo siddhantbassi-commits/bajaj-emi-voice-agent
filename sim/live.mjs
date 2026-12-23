@@ -15,14 +15,14 @@ async function call(job, tries = 0) {
   const quiet = async from => { const s = Date.now();
     while (Date.now() - s < 25000 && !closed) { await sleep(60);
       const n = log.slice(from).filter(x => x.who === 'A'); const waiting = !n.length || waits.some(p => n.at(-1).text.endsWith(p));
-      const transferring = n.length && /connecting you to a colleague|सहकर्मी से जोड़/.test(n.at(-1).text);
+      const transferring = n.length && /connect you to a colleague who|colleague से connect/.test(n.at(-1).text);
       if (!open && n.length && Date.now() - last > (transferring ? 5000 : waiting ? 12000 : 800)) return; } };
   await quiet(0);
   if (closed && !log.length && tries < 12) { await sleep(3000 + 3000 * Math.random()); return call(job, tries + 1) } // over the account's concurrency limit
   for (const say of job.say) { if (closed) { log.push({ who: 'X', text: 'socket closed before: ' + say }); break }
     const from = log.length; log.push({ who: 'U', text: say, ms: Date.now() }); last = Date.now();
     w.send(JSON.stringify({ type: 'text', data: say })); await quiet(from + 1);
-    if (log.slice(from + 1).some(x => /connecting you to a colleague now|सहकर्मी से जोड़/.test(x.text))) break; }
+    if (log.slice(from + 1).some(x => /colleague can follow up|follow up कर/.test(x.text))) break; }
   try { w.close() } catch {}
   return { ...job, start: t0, end: Date.now(), log };
 }
