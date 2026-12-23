@@ -25,3 +25,10 @@ def bolna(path, method="GET", body=None):
     req = urllib.request.Request("https://api.bolna.ai" + path, json.dumps(body).encode() if body else None,
                                  {"Authorization": "Bearer " + env()["BOLNA_API_KEY"], "Content-Type": "application/json"}, method=method)
     return json.load(urllib.request.urlopen(req, timeout=40))
+
+def prompt(lang):
+    """agent/prompt.md holds both languages. Build the English ("en") or Hinglish ("hi") prompt from it."""
+    import re
+    keep, drop = ("[EN] ", "[HI] ") if lang == "en" else ("[HI] ", "[EN] ")
+    s = "\n".join(l.replace(keep, "", 1) if l.startswith(keep) else l for l in read("agent", "prompt.md").split("\n") if not l.startswith(drop))
+    return re.sub(r'EN ("[^"]*") HI ("[^"]*")', r"\1" if lang == "en" else r"\2", s)

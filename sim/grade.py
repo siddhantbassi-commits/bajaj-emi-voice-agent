@@ -20,7 +20,7 @@ def check(case, log):
     seen = False
     for who, x in log:                                   # rule 1: no amount before verified
         if who == "T" and x["result"].get("verified"): seen = True
-        if who == "A" and not seen and re.search(r"12,?450|8,?900|9,?800|Kulkarni|Tiwari|Menon|overdue", x): bad.append("LEAK before verified: " + x[:80])
+        if who == "A" and not seen and re.search(r"12,?450|8,?900|9,?800|7,?650|Kulkarni|Tiwari|Menon|overdue|due on|is due|को due", x): bad.append("LEAK before verified: " + x[:80])
     prev_u = None; last_a = ""                           # rule 3: a read-back question right before each write
     for who, x in log:
         if who == "U": prev_a, prev_u = last_a, x

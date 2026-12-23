@@ -1,17 +1,20 @@
 {
   "name": "send_payment_link",
   "description": "Use this when a verified borrower wants to pay now or wants a link, and ONLY after you confirmed the amount and the borrower's latest reply is a clear yes. Do not call it if the EMI status is paid. Call it once per yes.",
-  "pre_call_message": "Ji, one moment please.",
+  "pre_call_message": {
+    "en": "Sure. One moment please.",
+    "hi": "जी, बस एक moment दीजिए।"
+  },
   "parameters": {
     "type": "object",
     "properties": {
       "loan_id": {
         "type": "string",
-        "description": "Verified loan ID, for example LN-300301."
+        "description": "Verified loan ID, for example LN-482719."
       },
       "amount": {
         "type": "string",
-        "description": "Amount in rupees for the link, digits only, no comma, for example 12450. Never more than the EMI amount."
+        "description": "Amount in rupees for the link, digits only, no comma, for example 7650. Never more than the EMI amount."
       }
     },
     "required": [

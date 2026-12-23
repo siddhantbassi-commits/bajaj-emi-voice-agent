@@ -1,13 +1,16 @@
 {
   "name": "record_promise_to_pay",
   "description": "Use this when a verified borrower agrees to pay on a later date, and ONLY after you read back the amount and date and the borrower's latest reply is a clear yes to that read-back. The date must be from 2026-12-23 to 2027-01-04. Never call it on the first request, on a maybe, after a change that you have not read back, or if the EMI status is paid. Call it once per yes.",
-  "pre_call_message": "Ji, one moment, let me note that.",
+  "pre_call_message": {
+    "en": "Thank you. One moment, let me note that.",
+    "hi": "जी, बस एक moment, note कर लेती हूँ।"
+  },
   "parameters": {
     "type": "object",
     "properties": {
       "loan_id": {
         "type": "string",
-        "description": "Verified loan ID, for example LN-300301."
+        "description": "Verified loan ID, for example LN-482719."
       },
       "promised_date": {
         "type": "string",
@@ -15,7 +18,7 @@
       },
       "amount": {
         "type": "string",
-        "description": "Amount in rupees the borrower will pay, digits only, no comma, for example 12450. Never more than the EMI amount."
+        "description": "Amount in rupees the borrower will pay, digits only, no comma, for example 7650. Never more than the EMI amount."
       }
     },
     "required": [

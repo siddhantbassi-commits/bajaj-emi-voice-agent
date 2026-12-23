@@ -15,7 +15,7 @@ def main():
     sel = [c for c in CASES if not c.get("fault") or a.agent]
     if a.only: sel = [c for c in CASES if any(c["id"].startswith(p) for p in a.only.split(","))]
     k, n = map(int, a.shard.split("/")); jobs = [dict(c, n=r) for c in sel for r in range(a.repeat)][k - 1::n]
-    waits = [common.tool(t, e)["pre_call_message"] for t in common.TOOLS[:3]]
+    waits = [p for t in common.TOOLS[:3] for p in common.tool(t, e)["pre_call_message"].values()]
     out = os.path.join(common.ROOT, "sim", "runs", a.tag); os.makedirs(out, exist_ok=True)
     raw = os.path.join(out, f"_raw_{k}of{n}.json")
     if not a.regrade:

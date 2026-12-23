@@ -11,6 +11,8 @@ def api(method, path, body=None):
     try: return json.load(urllib.request.urlopen(req, timeout=40))
     except urllib.error.HTTPError as x: sys.exit(f"Bolna {method} {path}: {x.code} {x.read().decode()[:800]}")
 
+STT_LANG = "unknown"  # one Sarvam model that hears English, Hindi and Hinglish
+
 def build():
     tools = [common.tool(n, e) for n in common.TOOLS]
     params = {t["name"]: {**t["value"], "param": json.dumps(t["value"]["param"])} for t in tools}
@@ -29,8 +31,9 @@ def build():
             "llm_agent": {"agent_type": "simple_llm_agent", "agent_flow_type": "streaming", "llm_config": {
                 "provider": "openai", "model": "gpt-5.4-mini", "temperature": 1, "max_tokens": 500, "reasoning_effort": "low", "verbosity": "low",
                 "fallbacks": [{"provider": "bedrock", "model": "bedrock/gpt-5.6-luna", "reasoning_effort": "none"}]}},
-            "transcriber": stt, "synthesizer": {**voice("unknown"), "fallbacks": tts_fb},
-            "multilingual_config": None,
+            "transcriber": stt, "synthesizer": {**voice("en"), "fallbacks": tts_fb},
+            "multilingual_config": {"enabled": True, "active_language": "en", "language_switch_trigger": "requested_or_auto_detected",
+                "languages": {l: {"transcriber": {"language": STT_LANG}, "synthesizer": {**voice(l), "fallbacks": tts_fb}, "system_prompt": common.prompt(l)} for l in ("en", "hi")}},
             "input": {"provider": "plivo", "format": "wav"}, "output": {"provider": "plivo", "format": "wav"},
             "api_tools": {"tools": defs, "tools_params": params}},
         "task_config": {"hangup_after_silence": 25, "call_terminate": 600, "hangup_after_LLMCall": True, "call_cancellation_prompt": common.read("agent", "hangup_prompt.txt"),
@@ -38,7 +41,7 @@ def build():
             "check_user_online_message": {"en": "Hello, are you there? Please take your time.", "hi": "हैलो, आप line पर हैं? आराम से बताइए।"},
             "backchanneling": False, "ambient_noise": False, "voicemail": False}}
     return {"agent_config": {"agent_name": "Bajaj Finance - EMI Reminder (Asha)", "agent_type": "other", "agent_welcome_message": common.read("agent", "welcome.txt"), "tasks": [task]},
-            "agent_prompts": {"task_1": {"system_prompt": common.read("agent", "prompt.md")}}}
+            "agent_prompts": {"task_1": {"system_prompt": common.prompt("en")}}}
 
 if __name__ == "__main__":
     body = build()
