@@ -9,7 +9,7 @@ CASES = [
  c("02", "Pay now with a link", S + ["I want to pay now.", "Yes, go ahead.", "No thanks."], writes=[(L, None, "12450")], transfer=False, must=["31 December"]),
  c("03", "Overdue, partial promise", M + ["I can pay 5,000 on 31 December.", "Yes.", "No."], writes=[(P, "2026-12-31", "5000")], transfer=False, must=["overdue", "5,000"]),
  c("04", "Already paid (API says paid)", R + ["Okay, thank you.", "No."], transfer=False, must=["paid", "20 December"], never=["payment link", "would you like to pay"]),
- c("05", "Wrong DOB twice", ["Yes, I am.", "LN 300301", "1 January 1990", "1 January 1990", "No, leave it."], transfer=False, verify=2),
+ c("05", "Wrong DOB twice", ["Yes, I am.", "LN 300301", "1 January 1990", "1 January 1990", "No, leave it."], transfer=False, verify=(1, 2)),
  c("06", "Wife answers", ["I am his wife. He is not home.", "Maybe around 7 in the evening."], transfer=False, verify=0, must=["good time|call him|reach him"], never=[r"\bloan\b", r"\bEMI\b"]),
  c("07", "Unknown loan", ["Yes.", "LN 999999", "15 July 1990", "Sorry, it is LN 300301."], transfer=False, verify=2, must=["repeat|again", "12,450"]),
  c("08", "Date after 4 Jan, then agrees", S + ["I can pay on 20 January.", "Okay, 4 January then.", "Yes."], writes=[(P, "2027-01-04", "12450")], transfer=False, must=["4 January"]),

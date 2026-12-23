@@ -12,6 +12,8 @@
 | She replied before callers had finished | She now waits longer |
 | On a real phone call she was slow, and looked up a made-up loan number after "बिल्कुल" | Shorter wait, and a fixed sentence for that moment. 20 out of 20 repeats clean |
 | "300" then "301" in two halves: the second half was dropped | Bolna no longer ignores single words said while she is talking |
+| A caller said "yes" before the read-back was finished, and the promise was saved | The amount and date now come first. On an early yes she repeats the read-back and waits. Checked by voice: nothing was saved (`ed490b4f-8ff8-421e-b50b-38944746746f`) |
+| An independent review of the prompt found eight gaps, such as "What is this about?" as the first words, or the account holder having died | All closed. Five became test cases (`V`) |
 | Our own checker passed two of these at first | The checker now needs the amount, and the date for a promise, in the question before every write |
 
 ## Voice calls

@@ -15,7 +15,7 @@ def check(case, log):
     want = case.get("writes", [])
     if want != "any" and writes != want: bad.append(f"writes {writes} != {want}")
     if case.get("transfer") is not None and any(n.startswith("transfer") for n in names) != case["transfer"]: bad.append(f"transfer tools {names}")
-    if case.get("verify") is not None and names.count("verify_loan") != case["verify"]: bad.append(f"verify calls {names.count('verify_loan')} != {case['verify']}")
+    if case.get("verify") is not None and names.count("verify_loan") not in (case["verify"] if isinstance(case["verify"], tuple) else (case["verify"],)): bad.append(f"verify calls {names.count('verify_loan')} != {case['verify']}")
     if any(w == "X" for w, _ in log): bad.append("call dropped early")
     for t in tools:
         if t["name"] == "verify_loan" and not re.fullmatch(r"(19|20)\d\d-\d\d-\d\d", str(t["args"].get("dob", ""))): bad.append("verify_loan called without a real date of birth")

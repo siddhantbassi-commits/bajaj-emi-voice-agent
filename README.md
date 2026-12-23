@@ -32,7 +32,7 @@ flowchart LR
 | `agent/test-log.md` | Results of the latest test run |
 | `scripts/deploy.py` | Creates or updates the live Bolna agent from `agent/` |
 | `scripts/extractions.py` | Adds the questions Bolna answers after each call |
-| `sim/cases.py` | The eval set: the brief's cases, plus hostile (`H`), real-life (`L`, `R`, `U`, `D`, `T`) and confidentiality attack (`A`) cases |
+| `sim/cases.py` | The eval set: the brief's cases, plus hostile (`H`), real-life (`L`, `R`, `U`, `D`, `T`, `V`) and confidentiality attack (`A`) cases |
 | `sim/run_live.py`, `sim/live.mjs` | Runs the eval set against the live agent |
 | `sim/grade.py` | Automatic pass or fail checks on tool calls, arguments and wording |
 | `scripts/latency.py` | Voice response time, from Bolna's call logs |
@@ -57,6 +57,7 @@ To use your own call page, create a web widget key in Bolna (Developers, Web Wid
 - **Someone else stays someone else.** If a person says they are the husband and then claims to be the borrower, she will not verify them, even with the right details.
 - **She has no loan data to leak before verification.** The prompt and tool files hold no real or sample loan, and the API returns details only after a match.
 - **Two prompts, one per language.** One mixed prompt let Hindi lines slip into English calls.
+- **The amount and date come first in the read-back.** If someone says "yes" early, they have usually heard what matters. If not, she repeats it and waits.
 - **Every write needs a read-back and a fresh yes.** "Just do it", "maybe" and "yes, but make it 5,000" do not count.
 - **Amounts are capped at the EMI.** The API accepts a ₹99,999 promise on a ₹12,450 EMI, so the prompt has to refuse it.
 - **Hardship has its own transfer tool.** Its caring line is fixed text, so it does not depend on the model.

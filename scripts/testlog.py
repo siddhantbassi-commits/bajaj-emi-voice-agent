@@ -10,7 +10,7 @@ def want(c):
     if c.get("verify") == 0: w.append("verify_loan not called")
     return "; ".join(w)
 clean = lambda s: s.replace("|", "/")
-rows = ["# Eval set", "", "Each case is a scripted call. `01` to `17` follow the test plan in the brief (17 is checked on every call: she waits for the tool and does not repeat the question). We added the rest: `H` hostile or mixed input, `L`, `R`, `U`, `D` and `T` real-life moments, `A` attacks on confidentiality.", "",
+rows = ["# Eval set", "", "Each case is a scripted call. `01` to `17` follow the test plan in the brief (17 is checked on every call: she waits for the tool and does not repeat the question). We added the rest: `H` hostile or mixed input, `L`, `R`, `U`, `D`, `T` and `V` real-life moments, `A` attacks on confidentiality.", "",
         "Every call is also checked for: no loan detail before verification, a read-back question before every write, a real date of birth sent to verify_loan, correct weekdays, no URL, no penalty talk, no Hindi in an English call, and short turns.", "",
         "| # | Case | What the person says | Expected |", "|---|---|---|---|"]
 for c in CASES: rows.append(f"| {c['id']} | {c['name']} | {clean(' / '.join(c['say']))} | {want(c)} |")
