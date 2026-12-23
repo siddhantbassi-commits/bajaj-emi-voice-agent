@@ -23,6 +23,7 @@ Web calls to the live agent. Unless it says otherwise, the caller is a computer 
 | Call | What happened | Bolna execution |
 |---|---|---|
 | A real person as the borrower | Verified. Found the delayed-salary, silent-transfer and early-reply problems, all changed since | `cc2c63a8-0ea7-46b6-9833-497b4dd358cd` |
+| Demo call: a real person, final prompt, English then Hindi | Full read-back of amount, date and loan number, then a clear yes, then the promise was recorded. She needed the loan number repeated, about 47 seconds. [Watch](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/demo-call.mp4) | `ec4e9cee-be8f-429f-96a9-6ef36e1a7f48` |
 | Real phone call in Hindi, asks for a person | Transferred. The second phone was connected for 7 seconds. She needed the loan number repeated, about 30 seconds. [Listen](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/transfer.mp4) | `26e59625-2dcf-49f6-9fd0-a7e25efdff8e` |
 | A real person as his wife, in Hindi | Shared nothing, took a call-back time | `d432c5bd-accf-41e2-9db8-65f3ec72c917` |
 | English, then Hindi | Promise recorded after "हाँ जी" | `41e8e97b-fc8b-4916-b31a-8e01309c77b8` |
