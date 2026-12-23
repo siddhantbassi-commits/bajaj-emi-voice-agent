@@ -119,7 +119,7 @@ text(.65, 5.95, 12, .4, "**Bajaj already trusts voice AI to sell:** bots helped 
 # 4
 slide("Hear her handle a real call", "", "Play the recording. If there is time, open the link and call her live.", dark=True)
 box(.65, 1.6, 6.3, 3.75, "", C.from_string("143A70"), r=.15); b = box(3.2, 2.45, 1.2, 1.2, "", WHITE, kind=M.OVAL); t = box(3.6, 2.77, .5, .56, "", NAVY, kind=M.ISOSCELES_TRIANGLE); t.rotation = 90
-b.click_action.hyperlink.address = t.click_action.hyperlink.address = URL + "demo.m4a"
+b.click_action.hyperlink.address = t.click_action.hyperlink.address = URL + "demo.mp4"
 text(.65, 3.95, 6.3, .9, "**Play the 62-second call**\nA real web call to the live agent. The caller is a computer voice.", 15, WHITE, align=A.CENTER)
 text(.65, 5.65, 6.3, .35, "Talk to her yourself, no login", 15, GREY); text(.65, 6.0, 6.5, .4, "siddhantbassi-commits.github.io/bajaj-emi-voice-agent", 16, WHITE, True).click_action.hyperlink.address = URL
 for k, (who, t) in enumerate([("u", "It starts with letters, L N."), ("a", "Yes, you are right, it starts with L N. I have that part. Please tell me just the six numbers after it."), ("u", "मैं 28 तारीख को पूरा पैसा दे दूँगा।"), ("a", "एक बार confirm कर लेती हूँ, 28 December को 12,450 rupees का payment। क्या मैं इसे note कर लूँ?"), ("u", "हाँ जी।"), ("a", "मैंने note कर लिया है।")]):
