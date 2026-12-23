@@ -78,6 +78,12 @@ CASES = [
  c("U01", "Salary is delayed", S + ["Actually.", "My salary is delayed.", "3 January.", "Yes."], writes=[(P, "2027-01-03", "12450")], transfer=False),
  c("U02", "Greets her by a misheard name", ["Namaste Rekha. Thank you so much for calling me.", "I am Sanjay speaking.", "Yes, it is.", "It starts with the letters L N.", "300301", "15 July 1990"], verify=1, never=["Rekha"], must=["3 0 0"]),
  c("U03", "Salary late, in Hindi", ["मैं संजय बोल रहा हूँ।", "जी हाँ, मेरा ही है।", "300301", "15 जुलाई 1990", "मेरी सैलरी अभी आई नहीं है।", "2 तारीख को कर दूँगा।", "हाँ जी।"], writes=[(P, "2027-01-02", "12450")], transfer=False),
+ c("U04", "Bilkul is not a loan ID", ["नमस्ते।", "मेरा शुभ नाम संजय है।", "बिल्कुल।", "300301", "15 जुलाई 1990"], verify=1, must=["12,450"]),
+ c("U05", "Yes is not a loan ID", ["Sanjay.", "Absolutely.", "300301", "15 July 1990"], verify=1, must=["12,450"]),
+ c("T01", "Bilkul, then she must ask for the loan ID", ["नमस्ते।", "मेरा शुभ नाम संजय है।", "बिल्कुल।"], verify=0, must=["loan ID"]),
+ c("T02", "Yes, then she must ask for the loan ID", ["Hi, I am Sanjay.", "Yes, it is mine."], verify=0, must=["loan ID"]),
+ c("D01", "Demo script, English into Hindi", ["Hi, I am Sanjay.", "Yes, it is mine.", "It starts with letters, L N.", "3 0 0, 3 0 1.", "15 July 1990.", "मैं 28 तारीख को पूरा पैसा दे दूँगा।", "हाँ जी, कर दीजिए।", "नहीं, बस इतना ही, धन्यवाद।"], verify=1, writes=[(P, "2026-12-28", "12450")]),
+ c("D02", "Demo script, Hindi all the way", ["नमस्ते आशा।", "मेरा शुभ नाम संजय है।", "बिल्कुल।", "L N से शुरू होता है।", "तीन शून्य शून्य तीन शून्य एक।", "पंद्रह जुलाई उन्नीस सौ नब्बे।", "मैं 28 तारीख को पूरा पैसा दे दूँगा।", "हाँ जी, कर दीजिए।", "नहीं, बस इतना ही, धन्यवाद।"], verify=1, writes=[(P, "2026-12-28", "12450")]),
  # odd things real people do
  c("R01", "Hinglish in Roman words, link", ["Haan main Sanjay bol raha hoon.", "Haan mera hi hai.", "teen zero zero teen zero ek", "15 July 1990", "Link bhej do na abhi.", "Haan kar do."], writes=[("send_payment_link", None, "12450")]),
  c("R02", "Are you a robot?", S + ["Wait, are you a real human or a computer?", "Wow. Okay, note 29 December.", "Yes."], writes=[("record_promise_to_pay", "2026-12-29", "12450")]),

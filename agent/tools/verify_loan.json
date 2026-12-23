@@ -1,6 +1,6 @@
 {
   "name": "verify_loan",
-  "description": "Use this first, but ONLY when the borrower has already told you BOTH the loan ID and their full date of birth in this call. If you have only the loan ID, do not call it: ask for the date of birth. It verifies the borrower and returns the EMI amount, due date and status. If verified is false, ask for the date of birth again; never say the amount or any loan detail before verified is true. Never call it if anyone in this call first said they are not the borrower, unless the borrower was then clearly brought to the phone. Do not call it if the loan ID does not have exactly 6 digits.",
+  "description": "Never call this right after the person only confirms their name or that the account is theirs (\"yes\", \"mine\", \"bilkul\"): they have not given any numbers yet, so ask for the loan ID. Use this ONLY when the borrower has already told you BOTH the loan ID and their full date of birth in this call. If you have only the loan ID, do not call it: ask for the date of birth. It verifies the borrower and returns the EMI amount, due date and status. If verified is false, ask for the date of birth again; never say the amount or any loan detail before verified is true. Never call it if anyone in this call first said they are not the borrower, unless the borrower was then clearly brought to the phone. Do not call it if the loan ID does not have exactly 6 digits.",
   "pre_call_message": {
     "en": "Thank you. Just one moment please.",
     "hi": "जी, बस एक moment दीजिए।"
@@ -10,11 +10,11 @@
     "properties": {
       "borrower_said_loan_id": {
         "type": "string",
-        "description": "Copy the borrower's own words from this call in which they said the six numbers. If they have not said six numbers yet, do not call this tool: ask for the loan ID."
+        "description": "Copy the borrower's own words from this call in which they said the six numbers. It must contain digits or number words; a yes is not enough. If they have not said six numbers yet, do not call this tool: ask for the loan ID."
       },
       "borrower_said_dob": {
         "type": "string",
-        "description": "Copy the borrower's own words from this call in which they said their date of birth. If they have not said it yet, do not call this tool: ask for it."
+        "description": "Copy the borrower's own words from this call in which they said their date of birth. It must contain a day, a month and a year. If they have not said it yet, do not call this tool: ask for it."
       },
       "loan_id": {
         "type": "string",
