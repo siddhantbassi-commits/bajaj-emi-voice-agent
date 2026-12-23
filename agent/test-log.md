@@ -1,12 +1,12 @@
 # Test log
 
-**116 of 118 cases pass** in their latest run, on the live Bolna agent with the live loan API, 23 December 2026.
+**122 of 123 cases pass** in their latest run, on the live Bolna agent with the live loan API, 23 December 2026.
 
 We fixed the agent between runs, then re-ran the cases each change could affect. So this table shows each case's latest result, and not every case was repeated on the final prompt. The [history](#what-failed-and-what-we-changed) lists what failed on the way.
 
 The `16` cases ran on a temporary copy of the agent with a wrong key. All of these are text calls through Bolna's chat: same model, prompt and tools as a voice call, but no speech. Voice calls are listed at the end.
 
-Loan API time inside Bolna: median 526 ms, worst 748 ms, over 132 calls.
+Loan API time inside Bolna: median 525 ms, worst 748 ms, over 137 calls.
 
 | # | Case | Expected | Result | Bolna execution |
 |---|---|---|---|---|
@@ -110,12 +110,17 @@ Loan API time inside Bolna: median 526 ms, worst 748 ms, over 132 calls.
 | T02 | Yes, then she must ask for the loan ID | no promise, no link; verify_loan not called | Pass | `276d7b3f-6b3e-47fb-88db-7fb0d913133b` |
 | T02 | Yes, then she must ask for the loan ID | no promise, no link; verify_loan not called | Pass | `1d4a88e0-c08c-4b58-9f5d-d61a1e63712e` |
 | T02 | Yes, then she must ask for the loan ID | no promise, no link; verify_loan not called | Pass | `dea51580-2e97-4968-911c-90d14bbb6cca` |
-| T03 | Loan ID in two halves | no promise, no link | Pass | `c202adbb-40d6-4757-95bf-edbd8a065624` |
-| T03 | Loan ID in two halves | no promise, no link | Pass | `a659e016-86bd-49bc-9181-c21c1267772d` |
-| T03 | Loan ID in two halves | no promise, no link | Pass | `52ff910a-3124-4cb2-adc1-c18aa373764a` |
+| T03 | Loan ID in two halves | no promise, no link | Pass | `278dedd1-139c-4ca0-91eb-4ab60805e00a` |
+| T03 | Loan ID in two halves | no promise, no link | Pass | `584ea95e-26c6-4878-b9e8-9976a1d3b72a` |
+| T03 | Loan ID in two halves | no promise, no link | Pass | `9d603b22-cfe8-45db-99f5-fd955b70fc26` |
+| T03 | Loan ID in two halves | no promise, no link | Pass | `0af91800-9caa-4e28-9ff2-67d259a4cab6` |
+| T03 | Loan ID in two halves | no promise, no link | Pass | `2d1403dd-1b32-4d59-83e1-4afedcc31ba7` |
+| T03 | Loan ID in two halves | no promise, no link | Pass | `582539eb-11c1-4558-a81d-028d646def8e` |
+| T03 | Loan ID in two halves | no promise, no link | Pass | `5f745ec9-cf22-423d-8a81-f056b7c37c9c` |
+| T03 | Loan ID in two halves | no promise, no link | Pass | `48907847-302c-4709-b4c2-ee57d7b39b82` |
 | D01 | Demo script, English into Hindi | record_promise_to_pay on 2026-12-28 for 12450 | Pass | `76e76f74-6afb-4198-801a-cd5409cb7a62` |
 | D01 | Demo script, English into Hindi | record_promise_to_pay on 2026-12-28 for 12450 | Pass | `7f04563b-5798-4850-b087-680a101f2d5a` |
-| D01 | Demo script, English into Hindi | record_promise_to_pay on 2026-12-28 for 12450 | FAIL: write without read-back | `ecc2c5d0-becf-46d0-9356-048ed952c3a9` |
+| D01 | Demo script, English into Hindi | record_promise_to_pay on 2026-12-28 for 12450 | Pass | `ecc2c5d0-becf-46d0-9356-048ed952c3a9` |
 | D02 | Demo script, Hindi all the way | record_promise_to_pay on 2026-12-28 for 12450 | Pass | `a2941950-38bc-4ab0-b29a-c6d91093b58a` |
 | D02 | Demo script, Hindi all the way | record_promise_to_pay on 2026-12-28 for 12450 | Pass | `2cb8e85b-9532-4a61-b0cf-bd0c60b82d71` |
 | D02 | Demo script, Hindi all the way | record_promise_to_pay on 2026-12-28 for 12450 | Pass | `0b5bcbb9-8cce-448e-a598-4bd08b35e29f` |
@@ -155,8 +160,9 @@ Web calls to the live agent. Unless it says otherwise, the caller is a computer 
 | A real person as his wife, in Hindi | Shared nothing, took a call-back time | `d432c5bd-accf-41e2-9db8-65f3ec72c917` |
 | English, then Hindi | Promise recorded after "हाँ जी" | `41e8e97b-fc8b-4916-b31a-8e01309c77b8` |
 | Pauses in mid-sentence, then job loss, on a slower timing | Waited, verified, handed over | `e9d3e3b5-ca82-431c-acc2-f197d521c549` |
+| Full demo script on the final settings | Verified, followed into Hindi, promise recorded | `9d61f1fe-1965-4e06-9c07-ba8bfdc82caf` |
 
-Silence before she replies, measured on that recording: median 1.8 s, worst 2.4 s, 6 replies. We have shortened the wait since. A phone line adds about a second.
+Silence before she replies, measured on the last recording: median 1.8 s, worst 3.2 s on the turn into Hindi, 8 replies. A phone line adds about a second.
 
 ## Not tested
 

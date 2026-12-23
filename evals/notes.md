@@ -24,8 +24,9 @@ Web calls to the live agent. Unless it says otherwise, the caller is a computer 
 | A real person as his wife, in Hindi | Shared nothing, took a call-back time | `d432c5bd-accf-41e2-9db8-65f3ec72c917` |
 | English, then Hindi | Promise recorded after "हाँ जी" | `41e8e97b-fc8b-4916-b31a-8e01309c77b8` |
 | Pauses in mid-sentence, then job loss, on a slower timing | Waited, verified, handed over | `e9d3e3b5-ca82-431c-acc2-f197d521c549` |
+| Full demo script on the final settings | Verified, followed into Hindi, promise recorded | `9d61f1fe-1965-4e06-9c07-ba8bfdc82caf` |
 
-Silence before she replies, measured on that recording: median 1.8 s, worst 2.4 s, 6 replies. We have shortened the wait since. A phone line adds about a second.
+Silence before she replies, measured on the last recording: median 1.8 s, worst 3.2 s on the turn into Hindi, 8 replies. A phone line adds about a second.
 
 ## Not tested
 
