@@ -67,7 +67,7 @@ To use your own call page, create a web widget key in Bolna (Developers, Web Wid
 
 ## Known limits
 
-- A live transfer needs a phone line. On a browser call Asha announces the handover, says a colleague can follow up if the line does not go through, and the call page then ends the call.
+- A live transfer needs a phone line. It worked on a real phone call ([one-minute clip](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/transfer.mp4)). On a browser call Asha announces the handover, says a colleague can follow up if the line does not go through, and the call page then ends the call.
 - Verification is loan ID plus date of birth, as the brief asks. A real lender should add a one-time code.
 - The rules live in the prompt. The loan API should enforce the amount limit and verification too.
 - The backup providers are configured but have not been tested under a real outage.

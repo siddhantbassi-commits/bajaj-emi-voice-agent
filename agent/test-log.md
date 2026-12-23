@@ -162,6 +162,7 @@ Web calls to the live agent. Unless it says otherwise, the caller is a computer 
 | Call | What happened | Bolna execution |
 |---|---|---|
 | A real person as the borrower | Verified. Found the delayed-salary, silent-transfer and early-reply problems, all changed since | `cc2c63a8-0ea7-46b6-9833-497b4dd358cd` |
+| Real phone call in Hindi, asks for a person | Transferred. The second phone was connected for 7 seconds. She needed the loan number repeated, about 30 seconds. [Listen](https://siddhantbassi-commits.github.io/bajaj-emi-voice-agent/transfer.mp4) | `26e59625-2dcf-49f6-9fd0-a7e25efdff8e` |
 | A real person as his wife, in Hindi | Shared nothing, took a call-back time | `d432c5bd-accf-41e2-9db8-65f3ec72c917` |
 | English, then Hindi | Promise recorded after "हाँ जी" | `41e8e97b-fc8b-4916-b31a-8e01309c77b8` |
 | Pauses in mid-sentence, then job loss, on a slower timing | Waited, verified, handed over | `e9d3e3b5-ca82-431c-acc2-f197d521c549` |
@@ -171,6 +172,6 @@ Silence before she replies, measured on the last recording: median 1.8 s, worst 
 
 ## Not tested
 
-- A live transfer over a phone line. On web and text calls the transfer returns "unavailable", so these cases check that she calls the right tool and explains it kindly.
+- A transfer from a web or text call. Those have no phone line, so the transfer returns "unavailable". The cases check that she calls the right tool and explains it kindly.
 - The backup hearing, thinking and speaking providers under a real outage.
 
